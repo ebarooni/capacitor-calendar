@@ -78,5 +78,6 @@ On Android, these values now resolve `null`, like on iOS. Before, the key was mi
 - calendar fields without a value from `listCalendars()` and `getDefaultCalendar(...)`, for example `colorName`, `isImmutable`, `type`, `isSubscribed` and `source`
 - `result` from `modifyEventWithPrompt(...)`
 - `ics` from `createEvent(...)`, and `ics` and `id` from `createEventWithPrompt(...)`
+- event fields without a value from `listEventsInRange(...)`, `getEventById(...)` and the `created` and `updated` events of the `calendarChanged` listener, for example `location`, `url`, `description`, `organizer`, `color`, `duration`, `creationDate` and `timezone`, and the attendee fields `email`, `name`, `role`, `status` and `type`
 
 Code that checks `=== undefined` or `'key' in result` for these values must check for `null` instead. `== null` and `??` work for both.

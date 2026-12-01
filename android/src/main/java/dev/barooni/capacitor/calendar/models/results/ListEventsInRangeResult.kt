@@ -19,14 +19,18 @@ data class ListEventsInRangeResult(
     }
 }
 
+/**
+ * `JSObject.put(key, null)` removes the key, so nullable fields use `JSObject.NULL`
+ * to resolve `null` in JS, like iOS.
+ */
 internal fun CalendarEvent.toJSObject(): JSObject {
     val obj = JSObject()
     obj.put("id", id)
     obj.put("masterId", masterId)
     obj.put("title", title)
-    obj.put("calendarId", calendarId)
-    obj.put("calendarItemExternalIdentifier", calendarItemExternalIdentifier)
-    obj.put("location", location)
+    obj.put("calendarId", calendarId ?: JSObject.NULL)
+    obj.put("calendarItemExternalIdentifier", calendarItemExternalIdentifier ?: JSObject.NULL)
+    obj.put("location", location ?: JSObject.NULL)
     obj.put("startDate", startDate)
     obj.put("seriesStartDate", seriesStartDate)
     obj.put("endDate", endDate)
@@ -36,31 +40,31 @@ internal fun CalendarEvent.toJSObject(): JSObject {
         alerts.forEach { alert -> alertsJSArray.put(alert) }
         obj.put("alerts", alertsJSArray)
     }
-    obj.put("url", url)
-    obj.put("description", description)
-    obj.put("availability", availability)
-    obj.put("organizer", organizer)
-    obj.put("color", color)
-    obj.put("duration", duration)
-    obj.put("isDetached", isDetached)
+    obj.put("url", url ?: JSObject.NULL)
+    obj.put("description", description ?: JSObject.NULL)
+    obj.put("availability", availability ?: JSObject.NULL)
+    obj.put("organizer", organizer ?: JSObject.NULL)
+    obj.put("color", color ?: JSObject.NULL)
+    obj.put("duration", duration ?: JSObject.NULL)
+    obj.put("isDetached", isDetached ?: JSObject.NULL)
     obj.put("isPartOfSeries", isPartOfSeries)
-    obj.put("birthdayContactIdentifier", birthdayContactIdentifier)
-    obj.put("status", status)
-    obj.put("creationDate", creationDate)
-    obj.put("lastModifiedDate", lastModifiedDate)
+    obj.put("birthdayContactIdentifier", birthdayContactIdentifier ?: JSObject.NULL)
+    obj.put("status", status ?: JSObject.NULL)
+    obj.put("creationDate", creationDate ?: JSObject.NULL)
+    obj.put("lastModifiedDate", lastModifiedDate ?: JSObject.NULL)
     attendees.let { attendees ->
         val attendeesJSArray = JSArray()
         attendees.forEach { attendee ->
             val attendeeObj = JSObject()
-            attendeeObj.put("email", attendee.email)
-            attendeeObj.put("name", attendee.name)
-            attendeeObj.put("role", attendee.relationship)
-            attendeeObj.put("status", attendee.status)
-            attendeeObj.put("type", attendee.type)
+            attendeeObj.put("email", attendee.email ?: JSObject.NULL)
+            attendeeObj.put("name", attendee.name ?: JSObject.NULL)
+            attendeeObj.put("role", attendee.relationship ?: JSObject.NULL)
+            attendeeObj.put("status", attendee.status ?: JSObject.NULL)
+            attendeeObj.put("type", attendee.type ?: JSObject.NULL)
             attendeesJSArray.put(attendeeObj)
         }
         obj.put("attendees", attendeesJSArray)
     }
-    obj.put("timezone", timezone)
+    obj.put("timezone", timezone ?: JSObject.NULL)
     return obj
 }
