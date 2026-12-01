@@ -3,8 +3,8 @@ name: Create release
 on:
   push:
     tags:
-      # Cap 8 / latest only. Cap 7 tags (v7.*) must not create GitHub Releases.
-      - 'v8*'
+      # Cap 9 / latest only. Cap 8 and Cap 7 tags (v8.*, v7.*) must not create GitHub Releases.
+      - 'v9*'
 
 jobs:
   release:

@@ -4,7 +4,7 @@ description: >
   Use when explicitly asked to upgrade this plugin to a new Capacitor major version.
   Do not use for Cap patch or minor bumps, previous-major Cap backports, API feature work, or publish/release tasks.
 metadata:
-  version: '1.1'
+  version: '1.2'
 ---
 
 # Capacitor Major Upgrade
@@ -20,6 +20,7 @@ Thin checklist for moving the plugin and example-app to Capacitor major N. Stop 
    - Create branch `N-1.x` from that tip for the maintenance code line (e.g. Cap 9 → cut `8.x`).
    - Continue the Cap N upgrade on `main`; the workflow stays on `main` only.
      This is part of the upgrade workstream, not post-merge-only and not README-only.
+   - Change the tag filter in `release.yml` and `deploy-docs.yml` from `vN-1*` to `vN*`. Otherwise a `latest-(N-1)` publish creates a GitHub Release and deploys the N-1 docs. Update the `v*` tag note in `AGENTS.md` too.
 
 3. Check all open GitHub issues whose titles mark a breaking change (usually `!`). Implement and close them as part of Cap N work on `main` after the branch cut (not on the N-1 maintenance line). Ask the repo owner before deferring any.
 
