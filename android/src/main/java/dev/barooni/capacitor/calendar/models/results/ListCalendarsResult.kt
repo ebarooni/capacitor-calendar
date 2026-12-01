@@ -16,25 +16,31 @@ data class ListCalendarsResult(
 
     private fun calendarsToJSArray(): JSArray {
         val array = JSArray()
-        calendars.forEach { calendar ->
-            val obj = JSObject()
-            obj.put("id", calendar.id)
-            obj.put("title", calendar.title)
-            obj.put("internalTitle", calendar.internalName)
-            obj.put("color", calendar.color)
-            obj.put("colorName", null)
-            obj.put("isImmutable", null)
-            obj.put("allowsContentModifications", calendar.allowsContentModifications)
-            obj.put("type", null)
-            obj.put("isSubscribed", null)
-            obj.put("source", null)
-            obj.put("visible", calendar.visible)
-            obj.put("accountName", calendar.accountName)
-            obj.put("ownerAccount", calendar.ownerAccount)
-            obj.put("maxReminders", calendar.maxReminders)
-            obj.put("location", calendar.location)
-            array.put(obj)
-        }
+        calendars.forEach { calendar -> array.put(calendar.toJSObject()) }
         return array
     }
+}
+
+/**
+ * `JSObject.put(key, null)` removes the key, so nullable fields use `JSObject.NULL`
+ * to resolve `null` in JS, like iOS.
+ */
+internal fun CalendarInfo.toJSObject(): JSObject {
+    val obj = JSObject()
+    obj.put("id", id)
+    obj.put("title", title ?: JSObject.NULL)
+    obj.put("internalTitle", internalName ?: JSObject.NULL)
+    obj.put("color", color ?: JSObject.NULL)
+    obj.put("colorName", JSObject.NULL)
+    obj.put("isImmutable", JSObject.NULL)
+    obj.put("allowsContentModifications", allowsContentModifications ?: JSObject.NULL)
+    obj.put("type", JSObject.NULL)
+    obj.put("isSubscribed", JSObject.NULL)
+    obj.put("source", JSObject.NULL)
+    obj.put("visible", visible ?: JSObject.NULL)
+    obj.put("accountName", accountName ?: JSObject.NULL)
+    obj.put("ownerAccount", ownerAccount ?: JSObject.NULL)
+    obj.put("maxReminders", maxReminders ?: JSObject.NULL)
+    obj.put("location", location ?: JSObject.NULL)
+    return obj
 }

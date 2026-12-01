@@ -71,6 +71,12 @@ See [BREAKING.md](BREAKING.md#900) for migration steps.
 - **Breaking:** `getDefaultCalendar(...)` resolves `{ calendar }` instead of `{ result }`
 - **Breaking:** `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult` and `DeleteRemindersByIdResult` are now the full resolved value, with a `result` property
 
+### Fixed
+
+- Android: `getDefaultCalendar(...)` resolves `calendar: null` when there is no default calendar. Before, the key was missing
+- Android: calendars from `listCalendars()` and `getDefaultCalendar(...)` include fields without a value as `null`, like on iOS. Before, those keys were missing
+- Android: `modifyEventWithPrompt(...)` resolves `result: null`, `createEvent(...)` resolves `ics: null`, and `createEventWithPrompt(...)` resolves `ics: null` and `id: null`, as documented. Before, those keys were missing
+
 # Version 8.x.x
 
 Changelogs for the versions supporting Capacitor 8.
