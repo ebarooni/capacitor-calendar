@@ -1321,9 +1321,14 @@ Options for {@link CalendarAccess#checkPermission}.
 
 #### CheckAllPermissionsResult
 
-| Prop         | Type                                                                                                                                                            | Description                         | Since | Platform     |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----- | ------------ |
-| **`result`** | <code><a href="#record">Record</a>&lt;<a href="#calendarpermissionscope">CalendarPermissionScope</a>, <a href="#permissionstate">PermissionState</a>&gt;</code> | The permission state of each scope. | 9.0.0 | Android, iOS |
+The current permission state of each permission scope.
+
+| Prop                 | Type                                                        | Description                                                                         | Since | Platform     |
+| -------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----- | ------------ |
+| **`readCalendar`**   | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of calendar read access.                               | 9.0.0 | Android, iOS |
+| **`writeCalendar`**  | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of calendar write access.                              | 9.0.0 | Android, iOS |
+| **`readReminders`**  | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of reminders read access. Always `prompt` on Android.  | 9.0.0 | Android, iOS |
+| **`writeReminders`** | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of reminders write access. Always `prompt` on Android. | 9.0.0 | Android, iOS |
 
 #### RequestPermissionResult
 
@@ -1341,9 +1346,14 @@ Options for {@link CalendarAccess#requestPermission}.
 
 #### RequestAllPermissionsResult
 
-| Prop         | Type                                                                                                                                                            | Description                         | Since | Platform     |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----- | ------------ |
-| **`result`** | <code><a href="#record">Record</a>&lt;<a href="#calendarpermissionscope">CalendarPermissionScope</a>, <a href="#permissionstate">PermissionState</a>&gt;</code> | The permission state of each scope. | 9.0.0 | Android, iOS |
+The permission state after the request of each permission scope.
+
+| Prop                 | Type                                                        | Description                                                                                   | Since | Platform     |
+| -------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----- | ------------ |
+| **`readCalendar`**   | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of calendar read access.                               | 9.0.0 | Android, iOS |
+| **`writeCalendar`**  | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of calendar write access.                              | 9.0.0 | Android, iOS |
+| **`readReminders`**  | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of reminders read access. Always `prompt` on Android.  | 9.0.0 | Android, iOS |
+| **`writeReminders`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of reminders write access. Always `prompt` on Android. | 9.0.0 | Android, iOS |
 
 #### RequestWriteOnlyCalendarAccessResult
 
@@ -1559,9 +1569,10 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 
 #### DeleteEventsByIdResult
 
-| Prop         | Type                                                  | Description                                        | Since | Platform     |
-| ------------ | ----------------------------------------------------- | -------------------------------------------------- | ----- | ------------ |
-| **`result`** | <code>{ deleted: string[]; failed: string[]; }</code> | The ids that were deleted and the ids that failed. | 9.0.0 | Android, iOS |
+| Prop          | Type                  | Description                        | Since | Platform     |
+| ------------- | --------------------- | ---------------------------------- | ----- | ------------ |
+| **`deleted`** | <code>string[]</code> | The ids that were deleted.         | 9.0.0 | Android, iOS |
+| **`failed`**  | <code>string[]</code> | The ids that could not be deleted. | 9.0.0 | Android, iOS |
 
 #### DeleteEventsByIdOptions
 
@@ -1795,9 +1806,10 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 
 #### DeleteRemindersByIdResult
 
-| Prop         | Type                                                  | Description                                        | Since | Platform |
-| ------------ | ----------------------------------------------------- | -------------------------------------------------- | ----- | -------- |
-| **`result`** | <code>{ deleted: string[]; failed: string[]; }</code> | The ids that were deleted and the ids that failed. | 9.0.0 | iOS      |
+| Prop          | Type                  | Description                        | Since | Platform |
+| ------------- | --------------------- | ---------------------------------- | ----- | -------- |
+| **`deleted`** | <code>string[]</code> | The ids that were deleted.         | 9.0.0 | iOS      |
+| **`failed`**  | <code>string[]</code> | The ids that could not be deleted. | 9.0.0 | iOS      |
 
 #### DeleteRemindersByIdOptions
 
@@ -1909,14 +1921,6 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 #### PermissionState
 
 <code>'prompt' | 'prompt-with-rationale' | 'granted' | 'denied'</code>
-
-#### Record
-
-Construct a type with a set of properties K of type T
-
-<code>{
- [P in K]: T;
- }</code>
 
 #### RecurrenceFrequency
 

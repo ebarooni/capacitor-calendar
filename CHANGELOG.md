@@ -69,7 +69,8 @@ See [BREAKING.md](BREAKING.md#900) for migration steps.
 - **Breaking:** the plugin needs Capacitor 9. The minimum targets are iOS 16 and Android API 26
 - **Breaking:** `listCalendars()` resolves `{ calendars }` instead of `{ result }`
 - **Breaking:** `getDefaultCalendar(...)` resolves `{ calendar }` instead of `{ result }`
-- **Breaking:** `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult` and `DeleteRemindersByIdResult` are now the full resolved value, with a `result` property
+- **Breaking:** `checkAllPermissions()` and `requestAllPermissions()` resolve the permission states at the top level instead of under `result`. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope
+- **Breaking:** `deleteEventsById(...)` and `deleteRemindersById(...)` resolve `{ deleted, failed }` instead of `{ result: { deleted, failed } }`
 
 ### Fixed
 

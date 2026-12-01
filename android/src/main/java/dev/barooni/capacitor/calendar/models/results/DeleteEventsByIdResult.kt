@@ -10,10 +10,8 @@ class DeleteEventsByIdResult : JSResult {
 
     override fun toJSON(): JSObject {
         val result = JSObject()
-        val obj = JSObject()
-        obj.put("deleted", deletedArray)
-        obj.put("failed", failedArray)
-        result.put("result", obj)
+        result.put("deleted", deletedArray)
+        result.put("failed", failedArray)
         return result
     }
 

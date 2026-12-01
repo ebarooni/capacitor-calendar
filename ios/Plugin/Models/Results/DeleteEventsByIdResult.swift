@@ -6,10 +6,8 @@ struct DeleteEventsByIdResult: JSResult {
 
     func toJSON() -> JSObject {
         var result = JSObject()
-        var obj = JSObject()
-        obj["deleted"] = deletedArray
-        obj["failed"] = failedArray
-        result["result"] = obj
+        result["deleted"] = deletedArray
+        result["failed"] = failedArray
         return result
     }
 

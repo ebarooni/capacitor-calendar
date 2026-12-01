@@ -31,29 +31,31 @@ These methods only change their TypeScript return type. The resolved JSON does n
 | `modifyEventWithPrompt(...)`       | `ModifyEventWithPromptResult`          |
 | `deleteEventWithPrompt(...)`       | `DeleteEventWithPromptResult`          |
 
-## Changed result type names
+## Flat results for permission maps and bulk deletes
 
-The JSON does not change. The meaning of these type names changes. Each name is now the full resolved value, with a `result` property.
+On Android and iOS, these methods resolve their values at the top level. The `result` wrapper is gone.
 
-| Type                          | Before                                             | After                                                          |
-| :---------------------------- | :------------------------------------------------- | :------------------------------------------------------------- |
-| `CheckAllPermissionsResult`   | `Record<CalendarPermissionScope, PermissionState>` | `{ result: Record<CalendarPermissionScope, PermissionState> }` |
-| `RequestAllPermissionsResult` | `Record<CalendarPermissionScope, PermissionState>` | `{ result: Record<CalendarPermissionScope, PermissionState> }` |
-| `DeleteEventsByIdResult`      | `{ deleted: string[]; failed: string[] }`          | `{ result: { deleted: string[]; failed: string[] } }`          |
-| `DeleteRemindersByIdResult`   | `{ deleted: string[]; failed: string[] }`          | `{ result: { deleted: string[]; failed: string[] } }`          |
+| Method                     | Before                                                                       | After                                                            |
+| :------------------------- | :--------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| `checkAllPermissions()`    | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
+| `requestAllPermissions()`  | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
+| `deleteEventsById(...)`    | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
+| `deleteRemindersById(...)` | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
 
-`CheckAllPermissionsResult` and `RequestAllPermissionsResult` are now interfaces in their own files. They are still exported from the package root.
+The type names `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult` and `DeleteRemindersByIdResult` still describe the same object. That object is now the resolved value. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope, not `Record` type aliases. They are still exported from the package root.
 
 ### Migration
 
-If you typed a variable with one of these names, type it with the inner value instead:
-
 ```ts
 // Before
-const states: CheckAllPermissionsResult = (await CapacitorCalendar.checkAllPermissions()).result;
+const { result: states } = await CapacitorCalendar.checkAllPermissions();
+const { result } = await CapacitorCalendar.deleteEventsById({ ids });
+console.log(result.deleted, result.failed);
 
 // After
-const states: CheckAllPermissionsResult['result'] = (await CapacitorCalendar.checkAllPermissions()).result;
+const states = await CapacitorCalendar.checkAllPermissions();
+const { deleted, failed } = await CapacitorCalendar.deleteEventsById({ ids });
+console.log(deleted, failed);
 ```
 
 ## `listCalendars()` resolves `calendars`

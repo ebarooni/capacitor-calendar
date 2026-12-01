@@ -11,8 +11,6 @@ data class CheckAllPermissionsResult(
     override fun toJSON(): JSObject {
         val permissions = JSObject()
         permissionStates.forEach { (scope, state) -> permissions.put(scope.value, state.toString()) }
-        val result = JSObject()
-        result.put("result", permissions)
-        return result
+        return permissions
     }
 }

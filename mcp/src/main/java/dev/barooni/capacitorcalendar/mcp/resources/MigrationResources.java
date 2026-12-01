@@ -12,7 +12,7 @@ public class MigrationResources {
     @Resource(
         uri = "docs://migration/9",
         description = "Breaking changes of @ebarooni/capacitor-calendar 9.0.0 and how to migrate from 8.x: " +
-                      "Capacitor 9, iOS 16, Android API 26, and the changed result shapes of listCalendars and getDefaultCalendar."
+                      "Capacitor 9, iOS 16, Android API 26, and the changed result shapes of listCalendars, getDefaultCalendar, checkAllPermissions, requestAllPermissions, deleteEventsById and deleteRemindersById."
     )
     TextResourceContents migration9(final RequestUri uri) {
         String content = loadDoc("docs/migration-9.md");

@@ -8,8 +8,6 @@ struct CheckAllPermissionsResult: JSResult {
     }
 
     func toJSON() -> JSObject {
-        var result = JSObject()
-        result["result"] = statesDict as JSObject
-        return result
+        return statesDict as JSObject
     }
 }

@@ -1,16 +1,39 @@
 import type { PermissionState } from '@capacitor/core';
 
-import type { CalendarPermissionScope } from '../enums/calendar-permission-scope';
-
 /**
+ * The current permission state of each permission scope.
+ *
  * @since 7.1.0
  */
 export interface CheckAllPermissionsResult {
   /**
-   * The permission state of each scope.
+   * The current permission state of calendar read access.
    *
    * @platform Android, iOS
    * @since 9.0.0
    */
-  result: Record<CalendarPermissionScope, PermissionState>;
+  readCalendar: PermissionState;
+  /**
+   * The current permission state of calendar write access.
+   *
+   * @platform Android, iOS
+   * @since 9.0.0
+   */
+  writeCalendar: PermissionState;
+  /**
+   * The current permission state of reminders read access.
+   * Always `prompt` on Android.
+   *
+   * @platform Android, iOS
+   * @since 9.0.0
+   */
+  readReminders: PermissionState;
+  /**
+   * The current permission state of reminders write access.
+   * Always `prompt` on Android.
+   *
+   * @platform Android, iOS
+   * @since 9.0.0
+   */
+  writeReminders: PermissionState;
 }
