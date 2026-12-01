@@ -9,7 +9,7 @@ export function registerGetDefaultCalendar() {
     const withFallback = await CapacitorCalendar.getDefaultCalendar({ useFallbackCalendar: true });
     console.log('#getDefaultCalendar (useFallbackCalendar: true)', withFallback);
 
-    const calendar = withFallback.result ?? withoutFallback.result;
+    const calendar = withFallback.calendar ?? withoutFallback.calendar;
     if (calendar?.id) {
       setIdFieldOptions('calendar', [calendarToSelectItem(calendar)]);
     }
