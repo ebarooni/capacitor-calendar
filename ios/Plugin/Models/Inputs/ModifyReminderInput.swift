@@ -37,20 +37,20 @@ struct ModifyReminderInput {
         self.priority = call.getInt("priority")
         self.isCompleted = call.getBool("isCompleted")
 
-        self.startDatePresent = call.hasOption("startDate")
+        self.startDatePresent = Self.isPresent(call, "startDate")
         self.startDate = call.getDouble("startDate")
-        self.dueDatePresent = call.hasOption("dueDate")
+        self.dueDatePresent = Self.isPresent(call, "dueDate")
         self.dueDate = call.getDouble("dueDate")
-        self.completionDatePresent = call.hasOption("completionDate")
+        self.completionDatePresent = Self.isPresent(call, "completionDate")
         self.completionDate = call.getDouble("completionDate")
-        self.notesPresent = call.hasOption("notes")
+        self.notesPresent = Self.isPresent(call, "notes")
         self.notes = call.getString("notes")
-        self.urlPresent = call.hasOption("url")
+        self.urlPresent = Self.isPresent(call, "url")
         self.url = call.getString("url")
-        self.locationPresent = call.hasOption("location")
+        self.locationPresent = Self.isPresent(call, "location")
         self.location = call.getString("location")
 
-        self.recurrencePresent = call.hasOption("recurrence")
+        self.recurrencePresent = Self.isPresent(call, "recurrence")
         if let recurrence = call.getObject("recurrence") {
             guard recurrence["frequency"] != nil else {
                 throw PluginError.missingFrequency
@@ -67,9 +67,14 @@ struct ModifyReminderInput {
             self.end = ImplementationHelper.double(from: recurrence["end"])
         }
 
-        self.alertsPresent = call.hasOption("alerts")
+        self.alertsPresent = Self.isPresent(call, "alerts")
         self.alerts = call.getArray("alerts") as? [Double]
         self.commit = call.getBool("commit", true)
+    }
+
+    /// True when JS sent the key, also when its value is `null`.
+    private static func isPresent(_ call: CAPPluginCall, _ key: String) -> Bool {
+        return call.options?[key] != nil
     }
 
     func getId() -> String {

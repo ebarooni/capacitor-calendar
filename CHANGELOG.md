@@ -7,6 +7,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## Contents
 
 - [Version 8.x.x](#version-8xx)
+  - [8.12.1](#8121)
   - [8.12.0](#8120)
   - [8.11.0](#8110)
   - [8.10.0](#8100)
@@ -52,6 +53,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 # Version 8.x.x
 
 Changelogs for the versions supporting Capacitor 8.
+
+## 8.12.1
+
+### Fixed
+
+- iOS `modifyReminder`: a field passed as `null` now clears that field, as documented since 8.7.0. Before, iOS ignored `null` for `startDate`, `dueDate`, `completionDate`, `notes`, `url`, `location`, `recurrence`, and `alerts`.
 
 ## 8.12.0
 
