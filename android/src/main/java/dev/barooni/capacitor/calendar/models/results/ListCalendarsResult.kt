@@ -10,7 +10,7 @@ data class ListCalendarsResult(
 ) : JSResult {
     override fun toJSON(): JSObject {
         val result = JSObject()
-        result.put("result", calendarsToJSArray())
+        result.put("calendars", calendarsToJSArray())
         return result
     }
 

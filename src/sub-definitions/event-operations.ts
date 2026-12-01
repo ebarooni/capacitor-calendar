@@ -4,14 +4,16 @@ import type { CreateEventWithPromptOptions } from '../schemas/interfaces/create-
 import type { CreateEventWithPromptResult } from '../schemas/interfaces/create-event-with-prompt-result';
 import type { DeleteEventOptions } from '../schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from '../schemas/interfaces/delete-event-with-prompt-options';
+import type { DeleteEventWithPromptResult } from '../schemas/interfaces/delete-event-with-prompt-result';
 import type { DeleteEventsByIdOptions } from '../schemas/interfaces/delete-events-by-id-options';
+import type { DeleteEventsByIdResult } from '../schemas/interfaces/delete-events-by-id-result';
 import type { GetEventByIdOptions } from '../schemas/interfaces/get-event-by-id-options';
 import type { GetEventByIdResult } from '../schemas/interfaces/get-event-by-id-result';
 import type { ListEventsInRangeOptions } from '../schemas/interfaces/list-events-in-range-options';
 import type { ListEventsInRangeResult } from '../schemas/interfaces/list-events-in-range-result';
 import type { ModifyEventOptions } from '../schemas/interfaces/modify-event-options';
 import type { ModifyEventWithPromptOptions } from '../schemas/interfaces/modify-event-with-prompt-options';
-import type { EventEditAction } from '../schemas/types/event-edit-action';
+import type { ModifyEventWithPromptResult } from '../schemas/interfaces/modify-event-with-prompt-result';
 
 export interface EventOperations {
   /**
@@ -52,7 +54,7 @@ export interface EventOperations {
    * @platform Android, iOS
    * @since 6.6.0
    */
-  modifyEventWithPrompt(options: ModifyEventWithPromptOptions): Promise<{ result: EventEditAction | null }>;
+  modifyEventWithPrompt(options: ModifyEventWithPromptOptions): Promise<ModifyEventWithPromptResult>;
   /**
    * Creates an event in the calendar.
    * On Android and iOS, inserts into the system calendar and returns its `id`.
@@ -93,7 +95,7 @@ export interface EventOperations {
    * @platform Android, iOS
    * @since 0.11.0
    */
-  deleteEventsById(options: DeleteEventsByIdOptions): Promise<{ result: DeleteEventsByIdResult }>;
+  deleteEventsById(options: DeleteEventsByIdOptions): Promise<DeleteEventsByIdResult>;
   /**
    * Deletes an event.
    *
@@ -109,7 +111,7 @@ export interface EventOperations {
    * @platform Android, iOS
    * @since 7.1.0
    */
-  deleteEventWithPrompt(options: DeleteEventWithPromptOptions): Promise<{ deleted: boolean }>;
+  deleteEventWithPrompt(options: DeleteEventWithPromptOptions): Promise<DeleteEventWithPromptResult>;
   /**
    * Retrieves events that overlap a date range.
    *
@@ -144,18 +146,4 @@ export interface EventOperations {
    * @since 8.11.0
    */
   getEventById(options: GetEventByIdOptions): Promise<GetEventByIdResult>;
-}
-
-/**
- * @since 7.1.0
- */
-export interface DeleteEventsByIdResult {
-  /**
-   * @since 7.1.0
-   */
-  deleted: string[];
-  /**
-   * @since 7.1.0
-   */
-  failed: string[];
 }

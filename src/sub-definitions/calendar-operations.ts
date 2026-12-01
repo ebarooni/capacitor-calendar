@@ -1,9 +1,9 @@
-import type { Calendar } from '../schemas/interfaces/calendar';
 import type { CreateCalendarOptions } from '../schemas/interfaces/create-calendar-options';
 import type { CreateCalendarResult } from '../schemas/interfaces/create-calendar-result';
 import type { DeleteCalendarOptions } from '../schemas/interfaces/delete-calendar-options';
 import type { FetchAllCalendarSourcesResult } from '../schemas/interfaces/fetch-all-calendar-sources-result';
 import type { GetDefaultCalendarOptions } from '../schemas/interfaces/get-default-calendar-options';
+import type { GetDefaultCalendarResult } from '../schemas/interfaces/get-default-calendar-result';
 import type { ListCalendarsResult } from '../schemas/interfaces/list-calendars-result';
 import type { ModifyCalendarOptions } from '../schemas/interfaces/modify-calendar-options';
 import type { OpenCalendarOptions } from '../schemas/interfaces/open-calendar-options';
@@ -48,7 +48,7 @@ export interface CalendarOperations {
    * Retrieves a list of all available calendars.
    *
    * Requires calendar read access. On Android, missing permission typically
-   * rejects. On iOS, missing authorization typically returns an empty `result`.
+   * rejects. On iOS, missing authorization typically returns an empty `calendars`.
    *
    * @platform Android, iOS
    * @since 7.1.0
@@ -58,7 +58,7 @@ export interface CalendarOperations {
    * Retrieves the default calendar.
    *
    * Requires calendar read access. On Android, missing permission typically
-   * rejects. On iOS, missing authorization typically yields `result: null`.
+   * rejects. On iOS, missing authorization typically yields `calendar: null`.
    *
    * The system default is the primary calendar on Android and
    * `defaultCalendarForNewEvents` on iOS. When neither exists and
@@ -68,7 +68,7 @@ export interface CalendarOperations {
    * @platform Android, iOS
    * @since 0.3.0
    */
-  getDefaultCalendar(options?: GetDefaultCalendarOptions): Promise<{ result: Calendar | null }>;
+  getDefaultCalendar(options?: GetDefaultCalendarOptions): Promise<GetDefaultCalendarResult>;
   /**
    * Opens the calendar app.
    * On Web, opens a web calendar in a new tab when `provider` is set, and rejects otherwise.

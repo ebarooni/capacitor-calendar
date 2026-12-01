@@ -1,9 +1,9 @@
-import type { PermissionState } from '@capacitor/core';
 import { WebPlugin } from '@capacitor/core';
 
 import type { CapacitorCalendarPlugin } from './definitions';
-import type { Calendar } from './schemas/interfaces/calendar';
+import type { CheckAllPermissionsResult } from './schemas/interfaces/check-all-permissions-result';
 import type { CheckPermissionOptions } from './schemas/interfaces/check-permission-options';
+import type { CheckPermissionResult } from './schemas/interfaces/check-permission-result';
 import type { CreateCalendarOptions } from './schemas/interfaces/create-calendar-options';
 import type { CreateCalendarResult } from './schemas/interfaces/create-calendar-result';
 import type { CreateEventOptions } from './schemas/interfaces/create-event-options';
@@ -17,7 +17,9 @@ import type { CreateRemindersListResult } from './schemas/interfaces/create-remi
 import type { DeleteCalendarOptions } from './schemas/interfaces/delete-calendar-options';
 import type { DeleteEventOptions } from './schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from './schemas/interfaces/delete-event-with-prompt-options';
+import type { DeleteEventWithPromptResult } from './schemas/interfaces/delete-event-with-prompt-result';
 import type { DeleteEventsByIdOptions } from './schemas/interfaces/delete-events-by-id-options';
+import type { DeleteEventsByIdResult } from './schemas/interfaces/delete-events-by-id-result';
 import type { DeleteReminderOptions } from './schemas/interfaces/delete-reminder-options';
 import type { DeleteReminderWithPromptOptions } from './schemas/interfaces/delete-reminder-with-prompt-options';
 import type { DeleteReminderWithPromptResult } from './schemas/interfaces/delete-reminder-with-prompt-result';
@@ -26,6 +28,7 @@ import type { DeleteRemindersByIdResult } from './schemas/interfaces/delete-remi
 import type { DeleteRemindersListOptions } from './schemas/interfaces/delete-reminders-list-options';
 import type { FetchAllCalendarSourcesResult } from './schemas/interfaces/fetch-all-calendar-sources-result';
 import type { GetDefaultCalendarOptions } from './schemas/interfaces/get-default-calendar-options';
+import type { GetDefaultCalendarResult } from './schemas/interfaces/get-default-calendar-result';
 import type { GetDefaultRemindersListResult } from './schemas/interfaces/get-default-reminders-list-result';
 import type { GetEventByIdOptions } from './schemas/interfaces/get-event-by-id-options';
 import type { GetEventByIdResult } from './schemas/interfaces/get-event-by-id-result';
@@ -40,17 +43,21 @@ import type { ListEventsInRangeResult } from './schemas/interfaces/list-events-i
 import type { ModifyCalendarOptions } from './schemas/interfaces/modify-calendar-options';
 import type { ModifyEventOptions } from './schemas/interfaces/modify-event-options';
 import type { ModifyEventWithPromptOptions } from './schemas/interfaces/modify-event-with-prompt-options';
+import type { ModifyEventWithPromptResult } from './schemas/interfaces/modify-event-with-prompt-result';
 import type { ModifyReminderOptions } from './schemas/interfaces/modify-reminder-options';
 import type { OpenCalendarOptions } from './schemas/interfaces/open-calendar-options';
+import type { RequestAllPermissionsResult } from './schemas/interfaces/request-all-permissions-result';
+import type { RequestFullCalendarAccessResult } from './schemas/interfaces/request-full-calendar-access-result';
+import type { RequestFullRemindersAccessResult } from './schemas/interfaces/request-full-reminders-access-result';
 import type { RequestPermissionOptions } from './schemas/interfaces/request-permission-options';
+import type { RequestPermissionResult } from './schemas/interfaces/request-permission-result';
+import type { RequestReadOnlyCalendarAccessResult } from './schemas/interfaces/request-read-only-calendar-access-result';
+import type { RequestWriteOnlyCalendarAccessResult } from './schemas/interfaces/request-write-only-calendar-access-result';
 import type { SelectCalendarsWithPromptOptions } from './schemas/interfaces/select-calendars-with-prompt-options';
 import type { SelectCalendarsWithPromptResult } from './schemas/interfaces/select-calendars-with-prompt-result';
 import type { StartListeningOptions } from './schemas/interfaces/start-listening-options';
 import type { UpdateRemindersListOptions } from './schemas/interfaces/update-reminders-list-options';
 import type { UpdateRemindersListResult } from './schemas/interfaces/update-reminders-list-result';
-import type { EventEditAction } from './schemas/types/event-edit-action';
-import type { CheckAllPermissionsResult, RequestAllPermissionsResult } from './sub-definitions/calendar-access';
-import type { DeleteEventsByIdResult } from './sub-definitions/event-operations';
 import { getCalendarDayLink } from './web/calendar-links';
 import { downloadIcsFile } from './web/download-ics-file';
 import { buildEventIcs, resolveEndDate, resolveIcsFileName } from './web/ics';
@@ -61,15 +68,15 @@ const WEB_HINT =
   'getCalendarLinks for web calendar links, and shareIcsFile or downloadIcsFile to hand the file to the user.';
 
 export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendarPlugin {
-  public checkPermission(_options: CheckPermissionOptions): Promise<{ result: PermissionState }> {
+  public checkPermission(_options: CheckPermissionOptions): Promise<CheckPermissionResult> {
     return this.throwUnimplemented(this.checkPermission.name);
   }
 
-  public checkAllPermissions(): Promise<{ result: CheckAllPermissionsResult }> {
+  public checkAllPermissions(): Promise<CheckAllPermissionsResult> {
     return this.throwUnimplemented(this.checkAllPermissions.name);
   }
 
-  public requestPermission(_options: RequestPermissionOptions): Promise<{ result: PermissionState }> {
+  public requestPermission(_options: RequestPermissionOptions): Promise<RequestPermissionResult> {
     return this.throwUnimplemented(this.requestPermission.name);
   }
 
@@ -81,27 +88,23 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.deleteRemindersList.name);
   }
 
-  public requestAllPermissions(): Promise<{
-    result: RequestAllPermissionsResult;
-  }> {
+  public requestAllPermissions(): Promise<RequestAllPermissionsResult> {
     return this.throwUnimplemented(this.requestAllPermissions.name);
   }
 
-  public requestWriteOnlyCalendarAccess(): Promise<{
-    result: PermissionState;
-  }> {
+  public requestWriteOnlyCalendarAccess(): Promise<RequestWriteOnlyCalendarAccessResult> {
     return this.throwUnimplemented(this.requestWriteOnlyCalendarAccess.name);
   }
 
-  public requestReadOnlyCalendarAccess(): Promise<{ result: PermissionState }> {
+  public requestReadOnlyCalendarAccess(): Promise<RequestReadOnlyCalendarAccessResult> {
     return this.throwUnimplemented(this.requestReadOnlyCalendarAccess.name);
   }
 
-  public requestFullCalendarAccess(): Promise<{ result: PermissionState }> {
+  public requestFullCalendarAccess(): Promise<RequestFullCalendarAccessResult> {
     return this.throwUnimplemented(this.requestFullCalendarAccess.name);
   }
 
-  public requestFullRemindersAccess(): Promise<{ result: PermissionState }> {
+  public requestFullRemindersAccess(): Promise<RequestFullRemindersAccessResult> {
     return this.throwUnimplemented(this.requestFullRemindersAccess.name);
   }
 
@@ -129,7 +132,7 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     }
   }
 
-  public modifyEventWithPrompt(_options: ModifyEventWithPromptOptions): Promise<{ result: EventEditAction | null }> {
+  public modifyEventWithPrompt(_options: ModifyEventWithPromptOptions): Promise<ModifyEventWithPromptResult> {
     return this.throwUnimplemented(this.modifyEventWithPrompt.name);
   }
 
@@ -183,7 +186,7 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.fetchAllRemindersSources.name);
   }
 
-  public getDefaultCalendar(_options?: GetDefaultCalendarOptions): Promise<{ result: Calendar | null }> {
+  public getDefaultCalendar(_options?: GetDefaultCalendarOptions): Promise<GetDefaultCalendarResult> {
     return this.throwUnimplemented(this.getDefaultCalendar.name);
   }
 
@@ -219,7 +222,7 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.createReminder.name);
   }
 
-  public deleteRemindersById(_options: DeleteRemindersByIdOptions): Promise<{ result: DeleteRemindersByIdResult }> {
+  public deleteRemindersById(_options: DeleteRemindersByIdOptions): Promise<DeleteRemindersByIdResult> {
     return this.throwUnimplemented(this.deleteRemindersById.name);
   }
 
@@ -243,9 +246,7 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.getRemindersFromLists.name);
   }
 
-  public deleteEventsById(_options: DeleteEventsByIdOptions): Promise<{
-    result: DeleteEventsByIdResult;
-  }> {
+  public deleteEventsById(_options: DeleteEventsByIdOptions): Promise<DeleteEventsByIdResult> {
     return this.throwUnimplemented(this.deleteEventsById.name);
   }
 
@@ -253,7 +254,7 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.deleteEvent.name);
   }
 
-  public deleteEventWithPrompt(_options: DeleteEventWithPromptOptions): Promise<{ deleted: boolean }> {
+  public deleteEventWithPrompt(_options: DeleteEventWithPromptOptions): Promise<DeleteEventWithPromptResult> {
     return this.throwUnimplemented(this.deleteEventWithPrompt.name);
   }
 

@@ -18,7 +18,9 @@ import type { CalendarChangedEvent } from './schemas/interfaces/calendar-changed
 import type { CalendarEvent } from './schemas/interfaces/calendar-event';
 import type { CalendarLinks } from './schemas/interfaces/calendar-links';
 import type { CalendarSource } from './schemas/interfaces/calendar-source';
+import type { CheckAllPermissionsResult } from './schemas/interfaces/check-all-permissions-result';
 import type { CheckPermissionOptions } from './schemas/interfaces/check-permission-options';
+import type { CheckPermissionResult } from './schemas/interfaces/check-permission-result';
 import type { CreateCalendarOptions } from './schemas/interfaces/create-calendar-options';
 import type { CreateCalendarResult } from './schemas/interfaces/create-calendar-result';
 import type { CreateEventOptions } from './schemas/interfaces/create-event-options';
@@ -33,7 +35,9 @@ import type { CreateRemindersListResult } from './schemas/interfaces/create-remi
 import type { DeleteCalendarOptions } from './schemas/interfaces/delete-calendar-options';
 import type { DeleteEventOptions } from './schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from './schemas/interfaces/delete-event-with-prompt-options';
+import type { DeleteEventWithPromptResult } from './schemas/interfaces/delete-event-with-prompt-result';
 import type { DeleteEventsByIdOptions } from './schemas/interfaces/delete-events-by-id-options';
+import type { DeleteEventsByIdResult } from './schemas/interfaces/delete-events-by-id-result';
 import type { DeleteReminderOptions } from './schemas/interfaces/delete-reminder-options';
 import type { DeleteReminderWithPromptOptions } from './schemas/interfaces/delete-reminder-with-prompt-options';
 import type { DeleteReminderWithPromptResult } from './schemas/interfaces/delete-reminder-with-prompt-result';
@@ -44,6 +48,7 @@ import type { EventGuest } from './schemas/interfaces/event-guest';
 import type { EventRecurrenceRule } from './schemas/interfaces/event-recurrence-rule';
 import type { FetchAllCalendarSourcesResult } from './schemas/interfaces/fetch-all-calendar-sources-result';
 import type { GetDefaultCalendarOptions } from './schemas/interfaces/get-default-calendar-options';
+import type { GetDefaultCalendarResult } from './schemas/interfaces/get-default-calendar-result';
 import type { GetDefaultRemindersListResult } from './schemas/interfaces/get-default-reminders-list-result';
 import type { GetEventByIdOptions } from './schemas/interfaces/get-event-by-id-options';
 import type { GetEventByIdResult } from './schemas/interfaces/get-event-by-id-result';
@@ -58,13 +63,20 @@ import type { ListEventsInRangeResult } from './schemas/interfaces/list-events-i
 import type { ModifyCalendarOptions } from './schemas/interfaces/modify-calendar-options';
 import type { ModifyEventOptions } from './schemas/interfaces/modify-event-options';
 import type { ModifyEventWithPromptOptions } from './schemas/interfaces/modify-event-with-prompt-options';
+import type { ModifyEventWithPromptResult } from './schemas/interfaces/modify-event-with-prompt-result';
 import type { ModifyReminderOptions } from './schemas/interfaces/modify-reminder-options';
 import type { OpenCalendarOptions } from './schemas/interfaces/open-calendar-options';
 import type { RecurrenceRule } from './schemas/interfaces/recurrence-rule';
 import type { Reminder } from './schemas/interfaces/reminder';
 import type { ReminderRecurrenceRule } from './schemas/interfaces/reminder-recurrence-rule';
 import type { RemindersList } from './schemas/interfaces/reminders-list';
+import type { RequestAllPermissionsResult } from './schemas/interfaces/request-all-permissions-result';
+import type { RequestFullCalendarAccessResult } from './schemas/interfaces/request-full-calendar-access-result';
+import type { RequestFullRemindersAccessResult } from './schemas/interfaces/request-full-reminders-access-result';
 import type { RequestPermissionOptions } from './schemas/interfaces/request-permission-options';
+import type { RequestPermissionResult } from './schemas/interfaces/request-permission-result';
+import type { RequestReadOnlyCalendarAccessResult } from './schemas/interfaces/request-read-only-calendar-access-result';
+import type { RequestWriteOnlyCalendarAccessResult } from './schemas/interfaces/request-write-only-calendar-access-result';
 import type { SelectCalendarsWithPromptOptions } from './schemas/interfaces/select-calendars-with-prompt-options';
 import type { SelectCalendarsWithPromptResult } from './schemas/interfaces/select-calendars-with-prompt-result';
 import type { ShareIcsFileOptions } from './schemas/interfaces/share-ics-file-options';
@@ -76,8 +88,6 @@ import type { CalendarLinkProvider } from './schemas/types/calendar-link-provide
 import type { EventEditAction } from './schemas/types/event-edit-action';
 import type { RecurrenceFrequency } from './schemas/types/recurrence-frequency';
 import type { SystemColorName } from './schemas/types/system-color-name';
-import type { CheckAllPermissionsResult, RequestAllPermissionsResult } from './sub-definitions/calendar-access';
-import type { DeleteEventsByIdResult } from './sub-definitions/event-operations';
 import { getCalendarDayLink, getCalendarLinks } from './web/calendar-links';
 import { createIcsFile } from './web/create-ics-file';
 import { downloadIcsFile } from './web/download-ics-file';
@@ -98,6 +108,7 @@ export type {
   CalendarSource,
   CheckAllPermissionsResult,
   CheckPermissionOptions,
+  CheckPermissionResult,
   CreateCalendarOptions,
   CreateCalendarResult,
   CreateEventOptions,
@@ -112,6 +123,7 @@ export type {
   DeleteCalendarOptions,
   DeleteEventOptions,
   DeleteEventWithPromptOptions,
+  DeleteEventWithPromptResult,
   DeleteEventsByIdOptions,
   DeleteEventsByIdResult,
   DeleteReminderOptions,
@@ -125,6 +137,7 @@ export type {
   EventRecurrenceRule,
   FetchAllCalendarSourcesResult,
   GetDefaultCalendarOptions,
+  GetDefaultCalendarResult,
   GetDefaultRemindersListResult,
   GetEventByIdOptions,
   GetEventByIdResult,
@@ -139,6 +152,7 @@ export type {
   ModifyCalendarOptions,
   ModifyEventOptions,
   ModifyEventWithPromptOptions,
+  ModifyEventWithPromptResult,
   ModifyReminderOptions,
   OpenCalendarOptions,
   RecurrenceRule,
@@ -146,7 +160,12 @@ export type {
   ReminderRecurrenceRule,
   RemindersList,
   RequestAllPermissionsResult,
+  RequestFullCalendarAccessResult,
+  RequestFullRemindersAccessResult,
   RequestPermissionOptions,
+  RequestPermissionResult,
+  RequestReadOnlyCalendarAccessResult,
+  RequestWriteOnlyCalendarAccessResult,
   SelectCalendarsWithPromptOptions,
   SelectCalendarsWithPromptResult,
   ShareIcsFileOptions,

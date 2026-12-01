@@ -10,7 +10,7 @@ data class GetDefaultCalendarResult(
     override fun toJSON(): JSObject =
         JSObject().apply {
             put(
-                "result",
+                "calendar",
                 calendar?.let { cal ->
                     JSObject().apply {
                         put("id", cal.id)
