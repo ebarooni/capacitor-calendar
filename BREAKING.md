@@ -46,60 +46,55 @@ These methods only change their TypeScript return type. The resolved JSON does n
 | `modifyEventWithPrompt(...)`       | `ModifyEventWithPromptResult`          |
 | `deleteEventWithPrompt(...)`       | `DeleteEventWithPromptResult`          |
 
-### Flat results for permission maps and bulk deletes
+### Changed result shapes
 
-On Android and iOS, these methods resolve their values at the top level. The `result` wrapper is gone.
+Six methods resolve a different JSON shape on Android and iOS. There are no deprecated fields: read the new keys.
 
-| Method                     | Before                                                                       | After                                                            |
+| Method                     | Before (8.x)                                                                 | After (9.0.0)                                                    |
 | :------------------------- | :--------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| `listCalendars()`          | `{ result: Calendar[] }`                                                     | `{ calendars: Calendar[] }`                                      |
+| `getDefaultCalendar(...)`  | `{ result: Calendar \| null }`                                               | `{ calendar: Calendar \| null }`                                 |
 | `checkAllPermissions()`    | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
 | `requestAllPermissions()`  | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
 | `deleteEventsById(...)`    | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
 | `deleteRemindersById(...)` | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
 
-The type names `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult` and `DeleteRemindersByIdResult` still describe the same object. That object is now the resolved value. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope, not `Record` type aliases. They are still exported from the package root.
+The reminders methods `getRemindersLists()` and `getDefaultRemindersList()` still resolve `{ result }`.
+
+The return types are `ListCalendarsResult`, `GetDefaultCalendarResult` (new), `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult` and `DeleteRemindersByIdResult`. Each type is the resolved value. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope, not `Record` type aliases. If you typed a variable with one of these names to hold the inner value, the name now fits the whole result.
 
 #### Migration
 
 ```ts
 // Before
-const { result: states } = await CapacitorCalendar.checkAllPermissions();
-const { result } = await CapacitorCalendar.deleteEventsById({ ids });
-console.log(result.deleted, result.failed);
-
-// After
-const states = await CapacitorCalendar.checkAllPermissions();
-const { deleted, failed } = await CapacitorCalendar.deleteEventsById({ ids });
-console.log(deleted, failed);
-```
-
-### `listCalendars()` resolves `calendars`
-
-On Android and iOS, `listCalendars()` resolves `{ calendars }` instead of `{ result }`.
-
-```ts
-// Before
 const { result: calendars } = await CapacitorCalendar.listCalendars();
+const { result: defaultCalendar } = await CapacitorCalendar.getDefaultCalendar();
+const { result: states } = await CapacitorCalendar.checkAllPermissions();
+const { result: requested } = await CapacitorCalendar.requestAllPermissions();
+const { result: events } = await CapacitorCalendar.deleteEventsById({ ids });
+const { result: reminders } = await CapacitorCalendar.deleteRemindersById({ ids });
+console.log(events.deleted, events.failed);
 
 // After
 const { calendars } = await CapacitorCalendar.listCalendars();
-```
-
-### `getDefaultCalendar(...)` resolves `calendar`
-
-On Android and iOS, `getDefaultCalendar(...)` resolves `{ calendar }` instead of `{ result }`. The return type is the new `GetDefaultCalendarResult`.
-
-```ts
-// Before
-const { result: defaultCalendar } = await CapacitorCalendar.getDefaultCalendar();
-
-// After
 const { calendar: defaultCalendar } = await CapacitorCalendar.getDefaultCalendar();
+const states = await CapacitorCalendar.checkAllPermissions();
+const requested = await CapacitorCalendar.requestAllPermissions();
+const { deleted, failed } = await CapacitorCalendar.deleteEventsById({ ids });
+const reminders = await CapacitorCalendar.deleteRemindersById({ ids });
+console.log(deleted, failed);
 ```
 
-The reminders methods `getRemindersLists()` and `getDefaultRemindersList()` still resolve `{ result }`.
+### Android resolves `null` instead of leaving out keys
 
-See [CHANGELOG.md](CHANGELOG.md#900).
+On Android, these values now resolve `null`, like on iOS. Before, the key was missing, so the value was `undefined`:
+
+- `calendar` from `getDefaultCalendar(...)` when there is no default calendar
+- calendar fields without a value from `listCalendars()` and `getDefaultCalendar(...)`, for example `colorName`, `isImmutable`, `type`, `isSubscribed` and `source`
+- `result` from `modifyEventWithPrompt(...)`
+- `ics` from `createEvent(...)`, and `ics` and `id` from `createEventWithPrompt(...)`
+
+Code that checks `=== undefined` or `'key' in result` for these values must check for `null` instead. `== null` and `??` work for both.
 
 # Version 8.x.x
 
