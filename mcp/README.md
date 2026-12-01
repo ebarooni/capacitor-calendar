@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/npm/v/@ebarooni/capacitor-calendar?style=flat-square" />
   </a>
   <a href="https://capacitorjs.com/">
-    <img src="https://img.shields.io/badge/Capacitor-8.x-119EFF.svg?style=flat-square" />
+    <img src="https://img.shields.io/badge/Capacitor-9.x-119EFF.svg?style=flat-square" />
   </a>
 </p>
 
@@ -27,7 +27,7 @@ Built with [Quarkus](https://quarkus.io). Published to the GitHub Container Regi
 Run the server with Docker:
 
 ```bash
-docker run --rm -d --name capacitor-calendar-mcp -p 8080:8080 ghcr.io/ebarooni/capacitor-calendar-mcp:1.3.0
+docker run --rm -d --name capacitor-calendar-mcp -p 8080:8080 ghcr.io/ebarooni/capacitor-calendar-mcp:1.4.0
 ```
 
 The server starts at `http://localhost:8080/mcp`.
@@ -35,7 +35,7 @@ The server starts at `http://localhost:8080/mcp`.
 If port 8080 is busy, map it to a free port:
 
 ```bash
-docker run --rm -d --name capacitor-calendar-mcp -p 9090:8080 ghcr.io/ebarooni/capacitor-calendar-mcp:1.3.0
+docker run --rm -d --name capacitor-calendar-mcp -p 9090:8080 ghcr.io/ebarooni/capacitor-calendar-mcp:1.4.0
 ```
 
 The server is then available at `http://localhost:9090/mcp`. Update your client configuration to match.
@@ -110,16 +110,17 @@ A grounded, correct answer confirms your client reached the server. If the answe
 | `docs://permissions/ios`     | Required `Info.plist` keys for calendar and reminders access |
 | `docs://web-behavior`        | Web export model: ICS, no permission APIs, ignored options   |
 | `docs://error-codes`         | Reject codes (`EB-CLDR-NNNN`) and when each occurs           |
+| `docs://migration/9`         | Breaking changes in 9.0.0 and how to migrate from 8.x        |
 
 ### Tools
 
-| Tool                      | Description                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| `getMethod`               | Returns the description, supported platforms, and since version for a specific method |
-| `listMethods`             | Lists all plugin methods, optionally filtered by platform                             |
-| `searchMethods`           | Searches methods by keyword, optionally filtered by platform                          |
-| `validateAndroidManifest` | Validates an `AndroidManifest.xml` for correct permission configuration               |
-| `validateInfoPlist`       | Validates an iOS `Info.plist` for correct permission configuration                    |
+| Tool                      | Description                                                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `getMethod`               | Returns the TypeScript signature, description, supported platforms, and since version for a specific method |
+| `listMethods`             | Lists all plugin methods, optionally filtered by platform                                                   |
+| `searchMethods`           | Searches methods by keyword, optionally filtered by platform                                                |
+| `validateAndroidManifest` | Validates an `AndroidManifest.xml` for correct permission configuration                                     |
+| `validateInfoPlist`       | Validates an iOS `Info.plist` for correct permission configuration                                          |
 
 ### Prompts
 

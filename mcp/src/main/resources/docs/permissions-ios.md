@@ -29,7 +29,7 @@ Use when your app reads existing calendar data in addition to writing.
 <string>YOUR_USAGE_DESCRIPTION</string>
 ```
 
-## iOS 16 and below
+## iOS 16
 
 ### Calendar access
 
