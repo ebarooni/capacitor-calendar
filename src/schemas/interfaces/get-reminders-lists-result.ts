@@ -8,7 +8,7 @@ export interface GetRemindersListsResult {
    * All available reminders lists.
    *
    * @platform iOS
-   * @since 7.1.0
+   * @since 9.0.0
    */
-  result: RemindersList[];
+  remindersLists: RemindersList[];
 }

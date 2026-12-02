@@ -8,7 +8,7 @@ export interface GetDefaultRemindersListResult {
    * The default reminders list, or `null` when none exists.
    *
    * @platform iOS
-   * @since 7.1.0
+   * @since 9.0.0
    */
-  result: RemindersList | null;
+  remindersList: RemindersList | null;
 }

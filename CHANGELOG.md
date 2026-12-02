@@ -71,6 +71,7 @@ See [BREAKING.md](BREAKING.md#900) for migration steps.
 - **Breaking:** `getDefaultCalendar(...)` resolves `{ calendar }` instead of `{ result }`
 - **Breaking:** `checkAllPermissions()` and `requestAllPermissions()` resolve the permission states at the top level instead of under `result`. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope
 - **Breaking:** `deleteEventsById(...)` and `deleteRemindersById(...)` resolve `{ deleted, failed }` instead of `{ result: { deleted, failed } }`
+- **Breaking:** iOS: `getRemindersLists()` resolves `{ remindersLists }` and `getDefaultRemindersList()` resolves `{ remindersList }` instead of `{ result }`
 
 ### Fixed
 

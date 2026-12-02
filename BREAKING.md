@@ -48,20 +48,22 @@ These methods only change their TypeScript return type. The resolved JSON does n
 
 ### Changed result shapes
 
-Six methods resolve a different JSON shape on Android and iOS. There are no deprecated fields: read the new keys.
+Eight methods resolve a different JSON shape on Android and iOS. There are no deprecated fields: read the new keys.
 
-| Method                     | Before (8.x)                                                                 | After (9.0.0)                                                    |
-| :------------------------- | :--------------------------------------------------------------------------- | :--------------------------------------------------------------- |
-| `listCalendars()`          | `{ result: Calendar[] }`                                                     | `{ calendars: Calendar[] }`                                      |
-| `getDefaultCalendar(...)`  | `{ result: Calendar \| null }`                                               | `{ calendar: Calendar \| null }`                                 |
-| `checkAllPermissions()`    | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
-| `requestAllPermissions()`  | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
-| `deleteEventsById(...)`    | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
-| `deleteRemindersById(...)` | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
+| Method                      | Before (8.x)                                                                 | After (9.0.0)                                                    |
+| :-------------------------- | :--------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| `listCalendars()`           | `{ result: Calendar[] }`                                                     | `{ calendars: Calendar[] }`                                      |
+| `getDefaultCalendar(...)`   | `{ result: Calendar \| null }`                                               | `{ calendar: Calendar \| null }`                                 |
+| `checkAllPermissions()`     | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
+| `requestAllPermissions()`   | `{ result: { readCalendar, writeCalendar, readReminders, writeReminders } }` | `{ readCalendar, writeCalendar, readReminders, writeReminders }` |
+| `deleteEventsById(...)`     | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
+| `deleteRemindersById(...)`  | `{ result: { deleted, failed } }`                                            | `{ deleted, failed }`                                            |
+| `getRemindersLists()`       | `{ result: RemindersList[] }`                                                | `{ remindersLists: RemindersList[] }`                            |
+| `getDefaultRemindersList()` | `{ result: RemindersList \| null }`                                          | `{ remindersList: RemindersList \| null }`                       |
 
-The reminders methods `getRemindersLists()` and `getDefaultRemindersList()` still resolve `{ result }`.
+The reminders methods `getRemindersLists()` and `getDefaultRemindersList()` are iOS only, so only iOS code needs to change for them.
 
-The return types are `ListCalendarsResult`, `GetDefaultCalendarResult` (new), `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult` and `DeleteRemindersByIdResult`. Each type is the resolved value. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope, not `Record` type aliases. If you typed a variable with one of these names to hold the inner value, the name now fits the whole result.
+The return types are `ListCalendarsResult`, `GetDefaultCalendarResult` (new), `CheckAllPermissionsResult`, `RequestAllPermissionsResult`, `DeleteEventsByIdResult`, `DeleteRemindersByIdResult`, `GetRemindersListsResult` and `GetDefaultRemindersListResult`. Each type is the resolved value. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope, not `Record` type aliases. If you typed a variable with one of these names to hold the inner value, the name now fits the whole result.
 
 #### Migration
 
@@ -73,6 +75,8 @@ const { result: states } = await CapacitorCalendar.checkAllPermissions();
 const { result: requested } = await CapacitorCalendar.requestAllPermissions();
 const { result: events } = await CapacitorCalendar.deleteEventsById({ ids });
 const { result: reminders } = await CapacitorCalendar.deleteRemindersById({ ids });
+const { result: remindersLists } = await CapacitorCalendar.getRemindersLists();
+const { result: defaultRemindersList } = await CapacitorCalendar.getDefaultRemindersList();
 console.log(events.deleted, events.failed);
 
 // After
@@ -82,6 +86,8 @@ const states = await CapacitorCalendar.checkAllPermissions();
 const requested = await CapacitorCalendar.requestAllPermissions();
 const { deleted, failed } = await CapacitorCalendar.deleteEventsById({ ids });
 const reminders = await CapacitorCalendar.deleteRemindersById({ ids });
+const { remindersLists } = await CapacitorCalendar.getRemindersLists();
+const { remindersList: defaultRemindersList } = await CapacitorCalendar.getDefaultRemindersList();
 console.log(deleted, failed);
 ```
 

@@ -5,7 +5,7 @@ export function registerGetRemindersFromLists() {
   document.querySelector('#get-reminders-from-lists').addEventListener('click', async () => {
     let listIds = [getRemindersListId()].filter(Boolean);
     if (listIds.length === 0) {
-      const { result: lists } = await CapacitorCalendar.getRemindersLists();
+      const { remindersLists: lists } = await CapacitorCalendar.getRemindersLists();
       listIds = lists.map((list) => list.id).filter(Boolean);
     }
 
