@@ -1762,15 +1762,15 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 
 #### GetDefaultRemindersListResult
 
-| Prop         | Type                                                  | Description                                             | Since | Platform |
-| ------------ | ----------------------------------------------------- | ------------------------------------------------------- | ----- | -------- |
-| **`result`** | <code><a href="#calendar">Calendar</a> \| null</code> | The default reminders list, or `null` when none exists. | 7.1.0 | iOS      |
+| Prop                | Type                                                  | Description                                             | Since | Platform |
+| ------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ----- | -------- |
+| **`remindersList`** | <code><a href="#calendar">Calendar</a> \| null</code> | The default reminders list, or `null` when none exists. | 9.0.0 | iOS      |
 
 #### GetRemindersListsResult
 
-| Prop         | Type                    | Description                    | Since | Platform |
-| ------------ | ----------------------- | ------------------------------ | ----- | -------- |
-| **`result`** | <code>Calendar[]</code> | All available reminders lists. | 7.1.0 | iOS      |
+| Prop                 | Type                    | Description                    | Since | Platform |
+| -------------------- | ----------------------- | ------------------------------ | ----- | -------- |
+| **`remindersLists`** | <code>Calendar[]</code> | All available reminders lists. | 9.0.0 | iOS      |
 
 #### CreateReminderResult
 

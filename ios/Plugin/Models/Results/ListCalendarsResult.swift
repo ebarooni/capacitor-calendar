@@ -3,17 +3,14 @@ import Capacitor
 
 struct ListCalendarsResult: JSResult {
     let calendars: [JSObject]
-    /// `listCalendars` uses `calendars`. `getRemindersLists` uses `result`.
-    let resultKey: String
 
-    init(_ calendars: [EKCalendar], resultKey: String = "calendars") {
+    init(_ calendars: [EKCalendar]) {
         self.calendars = ImplementationHelper.calendarsListToJSArray(calendars)
-        self.resultKey = resultKey
     }
 
     func toJSON() -> JSObject {
         var result = JSObject()
-        result[resultKey] = calendars
+        result["calendars"] = calendars
         return result
     }
 }

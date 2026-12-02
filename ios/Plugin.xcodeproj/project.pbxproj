@@ -56,6 +56,8 @@
 		7C265DA42EA98E62005E867C /* GetEventByIdResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265DA22EA98E62005E867C /* GetEventByIdResult.swift */; };
 		7C265CEC2EA98E62005E867C /* DeleteReminderInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265C9D2EA98E62005E867C /* DeleteReminderInput.swift */; };
 		7C265CED2EA98E62005E867C /* GetDefaultCalendarResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265CB52EA98E62005E867C /* GetDefaultCalendarResult.swift */; };
+		7C265F042EA98E62005E867C /* GetRemindersListsResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265F032EA98E62005E867C /* GetRemindersListsResult.swift */; };
+		7C265F022EA98E62005E867C /* GetDefaultRemindersListResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265F012EA98E62005E867C /* GetDefaultRemindersListResult.swift */; };
 		7C265CEE2EA98E62005E867C /* SelectCalendarsWithPromptInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265CA92EA98E62005E867C /* SelectCalendarsWithPromptInput.swift */; };
 		7C265CEF2EA98E62005E867C /* SelectCalendarsWithPromptResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265CBD2EA98E62005E867C /* SelectCalendarsWithPromptResult.swift */; };
 		7C265CF02EA98E62005E867C /* DeleteEventWithPromptResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C265CB22EA98E62005E867C /* DeleteEventWithPromptResult.swift */; };
@@ -133,6 +135,8 @@
 		7C265CB32EA98E62005E867C /* DeleteRemindersByIdResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteRemindersByIdResult.swift; sourceTree = "<group>"; };
 		7C265CB42EA98E62005E867C /* FetchAllCalendarSourcesResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchAllCalendarSourcesResult.swift; sourceTree = "<group>"; };
 		7C265CB52EA98E62005E867C /* GetDefaultCalendarResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetDefaultCalendarResult.swift; sourceTree = "<group>"; };
+		7C265F032EA98E62005E867C /* GetRemindersListsResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRemindersListsResult.swift; sourceTree = "<group>"; };
+		7C265F012EA98E62005E867C /* GetDefaultRemindersListResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetDefaultRemindersListResult.swift; sourceTree = "<group>"; };
 		7C265CB62EA98E62005E867C /* GetReminderByIdResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetReminderByIdResult.swift; sourceTree = "<group>"; };
 		7C265DA22EA98E62005E867C /* GetEventByIdResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetEventByIdResult.swift; sourceTree = "<group>"; };
 		7C265CB72EA98E62005E867C /* GetRemindersFromListsResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRemindersFromListsResult.swift; sourceTree = "<group>"; };
@@ -289,6 +293,8 @@
 				7C265CB32EA98E62005E867C /* DeleteRemindersByIdResult.swift */,
 				7C265CB42EA98E62005E867C /* FetchAllCalendarSourcesResult.swift */,
 				7C265CB52EA98E62005E867C /* GetDefaultCalendarResult.swift */,
+				7C265F032EA98E62005E867C /* GetRemindersListsResult.swift */,
+				7C265F012EA98E62005E867C /* GetDefaultRemindersListResult.swift */,
 				7C265CB62EA98E62005E867C /* GetReminderByIdResult.swift */,
 				7C265DA22EA98E62005E867C /* GetEventByIdResult.swift */,
 				7C265CB72EA98E62005E867C /* GetRemindersFromListsResult.swift */,
@@ -595,6 +601,8 @@
 				7C265DA42EA98E62005E867C /* GetEventByIdResult.swift in Sources */,
 				7C265CEC2EA98E62005E867C /* DeleteReminderInput.swift in Sources */,
 				7C265CED2EA98E62005E867C /* GetDefaultCalendarResult.swift in Sources */,
+				7C265F042EA98E62005E867C /* GetRemindersListsResult.swift in Sources */,
+				7C265F022EA98E62005E867C /* GetDefaultRemindersListResult.swift in Sources */,
 				7C265CEE2EA98E62005E867C /* SelectCalendarsWithPromptInput.swift in Sources */,
 				7C265CEF2EA98E62005E867C /* SelectCalendarsWithPromptResult.swift in Sources */,
 				7C265CF02EA98E62005E867C /* DeleteEventWithPromptResult.swift in Sources */,
