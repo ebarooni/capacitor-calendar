@@ -9,27 +9,6 @@ data class GetDefaultCalendarResult(
 ) : JSResult {
     override fun toJSON(): JSObject =
         JSObject().apply {
-            put(
-                "result",
-                calendar?.let { cal ->
-                    JSObject().apply {
-                        put("id", cal.id)
-                        put("title", cal.title)
-                        put("internalTitle", cal.internalName)
-                        put("color", cal.color)
-                        put("colorName", null)
-                        put("isImmutable", null)
-                        put("allowsContentModifications", cal.allowsContentModifications)
-                        put("type", null)
-                        put("isSubscribed", null)
-                        put("source", null)
-                        put("visible", cal.visible)
-                        put("accountName", cal.accountName)
-                        put("ownerAccount", cal.ownerAccount)
-                        put("maxReminders", cal.maxReminders)
-                        put("location", cal.location)
-                    }
-                },
-            )
+            put("calendar", calendar?.toJSObject() ?: JSObject.NULL)
         }
 }

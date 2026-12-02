@@ -389,11 +389,11 @@ class CapacitorCalendar: NSObject {
     }
 
     func getDefaultRemindersList() throws -> GetDefaultCalendarResult {
-        return GetDefaultCalendarResult(calendar: eventStore.defaultCalendarForNewReminders())
+        return GetDefaultCalendarResult(calendar: eventStore.defaultCalendarForNewReminders(), resultKey: "result")
     }
 
     func getRemindersLists() throws -> ListCalendarsResult {
-        return ListCalendarsResult(eventStore.calendars(for: .reminder))
+        return ListCalendarsResult(eventStore.calendars(for: .reminder), resultKey: "result")
     }
 
     func deleteCalendar(input: DeleteCalendarInput) throws {

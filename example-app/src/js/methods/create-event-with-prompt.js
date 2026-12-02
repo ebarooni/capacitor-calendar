@@ -33,7 +33,7 @@ export function registerCreateEventWithPrompt() {
 
     // listCalendars is not implemented on web; calendarId is ignored there anyway
     if (!isWeb) {
-      const { result: calendars } = await CapacitorCalendar.listCalendars();
+      const { calendars } = await CapacitorCalendar.listCalendars();
       promptOptions.calendarId = pickNonHolidayCalendar(calendars)?.id;
     }
 

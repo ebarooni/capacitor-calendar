@@ -8,12 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Contents
 
 - [Version 1.x.x](#version-1xx)
+  - [1.4.0](#140)
   - [1.3.0](#130)
   - [1.2.0](#120)
   - [1.1.0](#110)
   - [1.0.0](#100)
 
 # Version 1.x.x
+
+## 1.4.0
+
+Matches `@ebarooni/capacitor-calendar` 9.0.0.
+
+### Added
+
+- `docs://migration/9` resource: Capacitor 9, iOS 16 and Android API 26 minimums, and the changed result shapes
+- `getMethod` and `searchMethods` return the TypeScript signature of each method
+
+### Changed
+
+- `docs://permissions/ios`: the legacy keys section is for iOS 16 only, because iOS 16 is the minimum
 
 ## 1.3.0
 

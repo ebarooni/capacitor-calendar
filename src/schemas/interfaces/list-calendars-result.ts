@@ -8,7 +8,7 @@ export interface ListCalendarsResult {
    * All available calendars.
    *
    * @platform Android, iOS
-   * @since 8.4.0
+   * @since 9.0.0
    */
-  result: Calendar[];
+  calendars: Calendar[];
 }

@@ -6,8 +6,8 @@ import dev.barooni.capacitor.calendar.models.templates.JSResult
 class CreateEventWithPromptResult : JSResult {
     override fun toJSON(): JSObject {
         val result = JSObject()
-        result.put("ics", null)
-        result.put("id", null)
+        result.put("ics", JSObject.NULL)
+        result.put("id", JSObject.NULL)
         return result
     }
 }

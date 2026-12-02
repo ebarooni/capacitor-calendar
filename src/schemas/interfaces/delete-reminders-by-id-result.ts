@@ -3,11 +3,17 @@
  */
 export interface DeleteRemindersByIdResult {
   /**
-   * @since 7.1.0
+   * The ids that were deleted.
+   *
+   * @platform iOS
+   * @since 9.0.0
    */
   deleted: string[];
   /**
-   * @since 7.1.0
+   * The ids that could not be deleted.
+   *
+   * @platform iOS
+   * @since 9.0.0
    */
   failed: string[];
 }

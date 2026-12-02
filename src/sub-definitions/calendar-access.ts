@@ -1,8 +1,12 @@
-import type { PermissionState } from '@capacitor/core';
-
-import type { CalendarPermissionScope } from '../schemas/enums/calendar-permission-scope';
+import type { CheckAllPermissionsResult } from '../schemas/interfaces/check-all-permissions-result';
 import type { CheckPermissionOptions } from '../schemas/interfaces/check-permission-options';
+import type { CheckPermissionResult } from '../schemas/interfaces/check-permission-result';
+import type { RequestAllPermissionsResult } from '../schemas/interfaces/request-all-permissions-result';
+import type { RequestFullCalendarAccessResult } from '../schemas/interfaces/request-full-calendar-access-result';
 import type { RequestPermissionOptions } from '../schemas/interfaces/request-permission-options';
+import type { RequestPermissionResult } from '../schemas/interfaces/request-permission-result';
+import type { RequestReadOnlyCalendarAccessResult } from '../schemas/interfaces/request-read-only-calendar-access-result';
+import type { RequestWriteOnlyCalendarAccessResult } from '../schemas/interfaces/request-write-only-calendar-access-result';
 
 /**
  * @since 7.1.0
@@ -22,7 +26,7 @@ export interface CalendarAccess {
    * @platform Android, iOS
    * @since 0.1.0
    */
-  checkPermission(options: CheckPermissionOptions): Promise<{ result: PermissionState }>;
+  checkPermission(options: CheckPermissionOptions): Promise<CheckPermissionResult>;
 
   /**
    * Retrieves the current state of all permissions.
@@ -33,7 +37,7 @@ export interface CalendarAccess {
    * @platform Android, iOS
    * @since 0.1.0
    */
-  checkAllPermissions(): Promise<{ result: CheckAllPermissionsResult }>;
+  checkAllPermissions(): Promise<CheckAllPermissionsResult>;
 
   /**
    * Requests permission for a given scope.
@@ -53,7 +57,7 @@ export interface CalendarAccess {
    * @platform Android, iOS
    * @since 0.1.0
    */
-  requestPermission(options: RequestPermissionOptions): Promise<{ result: PermissionState }>;
+  requestPermission(options: RequestPermissionOptions): Promise<RequestPermissionResult>;
 
   /**
    * Requests permission for all calendar and reminder permissions.
@@ -63,7 +67,7 @@ export interface CalendarAccess {
    * @platform Android, iOS
    * @since 0.1.0
    */
-  requestAllPermissions(): Promise<{ result: RequestAllPermissionsResult }>;
+  requestAllPermissions(): Promise<RequestAllPermissionsResult>;
 
   /**
    * Requests write access to the calendar.
@@ -72,13 +76,13 @@ export interface CalendarAccess {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSCalendarsWriteOnlyAccessUsageDescription` |
-   * | iOS 13-16 | `NSCalendarsUsageDescription` |
+   * | iOS 16    | `NSCalendarsUsageDescription` |
    * | Android   | `android.permission.WRITE_CALENDAR` |
    *
    * @platform Android, iOS
    * @since 5.4.0
    */
-  requestWriteOnlyCalendarAccess(): Promise<{ result: PermissionState }>;
+  requestWriteOnlyCalendarAccess(): Promise<RequestWriteOnlyCalendarAccessResult>;
 
   /**
    * Requests read access to the calendar.
@@ -91,7 +95,7 @@ export interface CalendarAccess {
    * @platform Android
    * @since 5.4.0
    */
-  requestReadOnlyCalendarAccess(): Promise<{ result: PermissionState }>;
+  requestReadOnlyCalendarAccess(): Promise<RequestReadOnlyCalendarAccessResult>;
 
   /**
    * Requests read and write access to the calendar.
@@ -100,23 +104,11 @@ export interface CalendarAccess {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSCalendarsFullAccessUsageDescription` |
-   * | iOS 13-16 | `NSCalendarsUsageDescription` |
+   * | iOS 16    | `NSCalendarsUsageDescription` |
    * | Android   | `android.permission.READ_CALENDAR` & `android.permission.WRITE_CALENDAR` |
    *
    * @platform Android, iOS
    * @since 5.4.0
    */
-  requestFullCalendarAccess(): Promise<{ result: PermissionState }>;
+  requestFullCalendarAccess(): Promise<RequestFullCalendarAccessResult>;
 }
-
-/**
- * @platform Android, iOS
- * @since 7.1.0
- */
-export type CheckAllPermissionsResult = Record<CalendarPermissionScope, PermissionState>;
-
-/**
- * @platform Android, iOS
- * @since 7.1.0
- */
-export type RequestAllPermissionsResult = CheckAllPermissionsResult;

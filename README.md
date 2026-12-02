@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/npm/v/@ebarooni/capacitor-calendar?style=flat-square" />
   </a>
   <a href="https://capacitorjs.com/">
-    <img src="https://img.shields.io/badge/Capacitor-8.x-119EFF.svg?style=flat-square" />
+    <img src="https://img.shields.io/badge/Capacitor-9.x-119EFF.svg?style=flat-square" />
   </a>
   <a href="mcp/README.md">
     <img src="https://img.shields.io/badge/MCP-161b22?style=flat&logo=modelcontextprotocol&logoColor=5FB8AF" />
@@ -77,27 +77,35 @@
 `@ebarooni/capacitor-calendar` ships an official [MCP](https://modelcontextprotocol.io) server. It gives AI coding assistants accurate, grounded knowledge of the plugin.
 
 ```bash
-docker run --rm -d --name capacitor-calendar-mcp -p 8080:8080 ghcr.io/ebarooni/capacitor-calendar-mcp:1.3.0
+docker run --rm -d --name capacitor-calendar-mcp -p 8080:8080 ghcr.io/ebarooni/capacitor-calendar-mcp:1.4.0
 ```
 
 See [`mcp/README.md`](mcp/README.md) for client configuration and full details.
 
 ## Capacitor Compatibility
 
-Match the npm tag to your Capacitor major. The `latest` and `latest-7` packages are intended to stay in feature parity.
+Match the npm tag to your Capacitor major. The `latest-8` package is kept in feature sync with `latest` when practical. The `latest-7` package no longer gets new features.
 
 | Capacitor | npm tag    | Version                                                                                                                    |
 | :-------- | :--------- | :------------------------------------------------------------------------------------------------------------------------- |
-| `8.x`     | `latest`   | ![npm@latest](https://img.shields.io/npm/v/@ebarooni/capacitor-calendar/latest?label=npm%40latest&style=flat-square)       |
+| `9.x`     | `latest`   | ![npm@latest](https://img.shields.io/npm/v/@ebarooni/capacitor-calendar/latest?label=npm%40latest&style=flat-square)       |
+| `8.x`     | `latest-8` | ![npm@latest-8](https://img.shields.io/npm/v/@ebarooni/capacitor-calendar/latest-8?label=npm%40latest-8&style=flat-square) |
 | `7.x`     | `latest-7` | ![npm@latest-7](https://img.shields.io/npm/v/@ebarooni/capacitor-calendar/latest-7?label=npm%40latest-7&style=flat-square) |
 
 ## Installation
 
-**Capacitor 8:**
+**Capacitor 9:**
 
 ```bash
 npm install @ebarooni/capacitor-calendar
 # or: npm install @ebarooni/capacitor-calendar@latest
+npx cap sync
+```
+
+**Capacitor 8:**
+
+```bash
+npm install @ebarooni/capacitor-calendar@latest-8
 npx cap sync
 ```
 
@@ -316,8 +324,8 @@ const { result: todaysEvents } = await CapacitorCalendar.listEventsInRange({
 
 ```typescript
 // Get all calendars and default calendar
-const { result: calendars } = await CapacitorCalendar.listCalendars();
-const { result: defaultCalendar } = await CapacitorCalendar.getDefaultCalendar();
+const { calendars } = await CapacitorCalendar.listCalendars();
+const { calendar: defaultCalendar } = await CapacitorCalendar.getDefaultCalendar();
 
 // Use default or fall back to first calendar
 const targetCalendarId = defaultCalendar?.id ?? calendars[0]?.id;
@@ -452,7 +460,7 @@ See [BREAKING.md](BREAKING.md) for breaking changes and migration steps.
 ### checkPermission(...)
 
 ```typescript
-checkPermission(options: CheckPermissionOptions) => Promise<{ result: PermissionState; }>
+checkPermission(options: CheckPermissionOptions) => Promise<CheckPermissionResult>
 ```
 
 Retrieves the current permission state for a given scope.
@@ -462,7 +470,7 @@ On Android, `readReminders` and `writeReminders` resolve to `"prompt"`.
 | ------------- | ------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#checkpermissionoptions">CheckPermissionOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#checkpermissionresult">CheckPermissionResult</a>&gt;</code>
 
 **Since:** 0.1.0
 
@@ -473,13 +481,13 @@ On Android, `readReminders` and `writeReminders` resolve to `"prompt"`.
 ### checkAllPermissions()
 
 ```typescript
-checkAllPermissions() => Promise<{ result: CheckAllPermissionsResult; }>
+checkAllPermissions() => Promise<CheckAllPermissionsResult>
 ```
 
 Retrieves the current state of all permissions.
 On Android, reminder keys always resolve to `"prompt"`.
 
-**Returns:** <code>Promise&lt;{ result: <a href="#checkallpermissionsresult">CheckAllPermissionsResult</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#checkallpermissionsresult">CheckAllPermissionsResult</a>&gt;</code>
 
 **Since:** 0.1.0
 
@@ -490,7 +498,7 @@ On Android, reminder keys always resolve to `"prompt"`.
 ### requestPermission(...)
 
 ```typescript
-requestPermission(options: RequestPermissionOptions) => Promise<{ result: PermissionState; }>
+requestPermission(options: RequestPermissionOptions) => Promise<RequestPermissionResult>
 ```
 
 Requests permission for a given scope.
@@ -500,7 +508,7 @@ On Android, `readReminders` and `writeReminders` reject with `Invalid scope.`
 | ------------- | ----------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#requestpermissionoptions">RequestPermissionOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#requestpermissionresult">RequestPermissionResult</a>&gt;</code>
 
 **Since:** 0.1.0
 
@@ -511,13 +519,13 @@ On Android, `readReminders` and `writeReminders` reject with `Invalid scope.`
 ### requestAllPermissions()
 
 ```typescript
-requestAllPermissions() => Promise<{ result: RequestAllPermissionsResult; }>
+requestAllPermissions() => Promise<RequestAllPermissionsResult>
 ```
 
 Requests permission for all calendar and reminder permissions.
 On Android, only calendar permissions are requested; reminder keys stay `"prompt"`.
 
-**Returns:** <code>Promise&lt;{ result: <a href="#checkallpermissionsresult">CheckAllPermissionsResult</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#requestallpermissionsresult">RequestAllPermissionsResult</a>&gt;</code>
 
 **Since:** 0.1.0
 
@@ -528,12 +536,12 @@ On Android, only calendar permissions are requested; reminder keys stay `"prompt
 ### requestWriteOnlyCalendarAccess()
 
 ```typescript
-requestWriteOnlyCalendarAccess() => Promise<{ result: PermissionState; }>
+requestWriteOnlyCalendarAccess() => Promise<RequestWriteOnlyCalendarAccessResult>
 ```
 
 Requests write access to the calendar.
 
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#requestwriteonlycalendaraccessresult">RequestWriteOnlyCalendarAccessResult</a>&gt;</code>
 
 **Since:** 5.4.0
 
@@ -544,12 +552,12 @@ Requests write access to the calendar.
 ### requestReadOnlyCalendarAccess()
 
 ```typescript
-requestReadOnlyCalendarAccess() => Promise<{ result: PermissionState; }>
+requestReadOnlyCalendarAccess() => Promise<RequestReadOnlyCalendarAccessResult>
 ```
 
 Requests read access to the calendar.
 
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#requestreadonlycalendaraccessresult">RequestReadOnlyCalendarAccessResult</a>&gt;</code>
 
 **Since:** 5.4.0
 
@@ -560,12 +568,12 @@ Requests read access to the calendar.
 ### requestFullCalendarAccess()
 
 ```typescript
-requestFullCalendarAccess() => Promise<{ result: PermissionState; }>
+requestFullCalendarAccess() => Promise<RequestFullCalendarAccessResult>
 ```
 
 Requests read and write access to the calendar.
 
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#requestfullcalendaraccessresult">RequestFullCalendarAccessResult</a>&gt;</code>
 
 **Since:** 5.4.0
 
@@ -648,14 +656,14 @@ Removes all listeners of this plugin.
 ### requestFullRemindersAccess()
 
 ```typescript
-requestFullRemindersAccess() => Promise<{ result: PermissionState; }>
+requestFullRemindersAccess() => Promise<RequestFullRemindersAccessResult>
 ```
 
 Requests read and write access to the reminders.
 Resolves with `"granted"` or `"denied"` (never `"prompt"`).
 A grant covers both `readReminders` and `writeReminders`.
 
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#requestfullremindersaccessresult">RequestFullRemindersAccessResult</a>&gt;</code>
 
 **Since:** 5.4.0
 
@@ -689,7 +697,7 @@ See MCP `docs://web-behavior` for Web details.
 ### modifyEventWithPrompt(...)
 
 ```typescript
-modifyEventWithPrompt(options: ModifyEventWithPromptOptions) => Promise<{ result: EventEditAction | null; }>
+modifyEventWithPrompt(options: ModifyEventWithPromptOptions) => Promise<ModifyEventWithPromptResult>
 ```
 
 Opens a system calendar interface to modify an event.
@@ -699,7 +707,7 @@ On Android always returns `null`.
 | ------------- | ------------------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#modifyeventwithpromptoptions">ModifyEventWithPromptOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ result: <a href="#eventeditaction">EventEditAction</a> | null; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#modifyeventwithpromptresult">ModifyEventWithPromptResult</a>&gt;</code>
 
 **Since:** 6.6.0
 
@@ -751,7 +759,7 @@ Fields that you omit keep their current values.
 ### deleteEventsById(...)
 
 ```typescript
-deleteEventsById(options: DeleteEventsByIdOptions) => Promise<{ result: DeleteEventsByIdResult; }>
+deleteEventsById(options: DeleteEventsByIdOptions) => Promise<DeleteEventsByIdResult>
 ```
 
 Deletes multiple events.
@@ -760,7 +768,7 @@ Deletes multiple events.
 | ------------- | --------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#deleteeventsbyidoptions">DeleteEventsByIdOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ result: <a href="#deleteeventsbyidresult">DeleteEventsByIdResult</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#deleteeventsbyidresult">DeleteEventsByIdResult</a>&gt;</code>
 
 **Since:** 0.11.0
 
@@ -789,7 +797,7 @@ Deletes an event.
 ### deleteEventWithPrompt(...)
 
 ```typescript
-deleteEventWithPrompt(options: DeleteEventWithPromptOptions) => Promise<{ deleted: boolean; }>
+deleteEventWithPrompt(options: DeleteEventWithPromptOptions) => Promise<DeleteEventWithPromptResult>
 ```
 
 Opens a dialog to delete an event.
@@ -798,7 +806,7 @@ Opens a dialog to delete an event.
 | ------------- | ------------------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#deleteeventwithpromptoptions">DeleteEventWithPromptOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ deleted: boolean; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#deleteeventwithpromptresult">DeleteEventWithPromptResult</a>&gt;</code>
 
 **Since:** 7.1.0
 
@@ -923,7 +931,7 @@ listCalendars() => Promise<ListCalendarsResult>
 Retrieves a list of all available calendars.
 
 Requires calendar read access. On Android, missing permission typically
-rejects. On iOS, missing authorization typically returns an empty `result`.
+rejects. On iOS, missing authorization typically returns an empty `calendars`.
 
 **Returns:** <code>Promise&lt;<a href="#listcalendarsresult">ListCalendarsResult</a>&gt;</code>
 
@@ -936,13 +944,13 @@ rejects. On iOS, missing authorization typically returns an empty `result`.
 ### getDefaultCalendar(...)
 
 ```typescript
-getDefaultCalendar(options?: GetDefaultCalendarOptions | undefined) => Promise<{ result: Calendar | null; }>
+getDefaultCalendar(options?: GetDefaultCalendarOptions | undefined) => Promise<GetDefaultCalendarResult>
 ```
 
 Retrieves the default calendar.
 
 Requires calendar read access. On Android, missing permission typically
-rejects. On iOS, missing authorization typically yields `result: null`.
+rejects. On iOS, missing authorization typically yields `calendar: null`.
 
 The system default is the primary calendar on Android and
 `defaultCalendarForNewEvents` on iOS. When neither exists and
@@ -953,7 +961,7 @@ Otherwise the method returns `null` when there is no system default.
 | ------------- | ------------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#getdefaultcalendaroptions">GetDefaultCalendarOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ result: <a href="#calendar">Calendar</a> | null; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#getdefaultcalendarresult">GetDefaultCalendarResult</a>&gt;</code>
 
 **Since:** 0.3.0
 
@@ -1162,7 +1170,7 @@ Creates a reminder.
 ### deleteRemindersById(...)
 
 ```typescript
-deleteRemindersById(options: DeleteRemindersByIdOptions) => Promise<{ result: DeleteRemindersByIdResult; }>
+deleteRemindersById(options: DeleteRemindersByIdOptions) => Promise<DeleteRemindersByIdResult>
 ```
 
 Deletes multiple reminders.
@@ -1171,7 +1179,7 @@ Deletes multiple reminders.
 | ------------- | --------------------------------------------------------------------------------- |
 | **`options`** | <code><a href="#deleteremindersbyidoptions">DeleteRemindersByIdOptions</a></code> |
 
-**Returns:** <code>Promise&lt;{ result: <a href="#deleteremindersbyidresult">DeleteRemindersByIdResult</a>; }&gt;</code>
+**Returns:** <code>Promise&lt;<a href="#deleteremindersbyidresult">DeleteRemindersByIdResult</a>&gt;</code>
 
 **Since:** 5.3.0
 
@@ -1297,6 +1305,12 @@ Updates a reminders list.
 
 ### Interfaces
 
+#### CheckPermissionResult
+
+| Prop         | Type                                                        | Description                                  | Since | Platform     |
+| ------------ | ----------------------------------------------------------- | -------------------------------------------- | ----- | ------------ |
+| **`result`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state of the requested scope. | 9.0.0 | Android, iOS |
+
 #### CheckPermissionOptions
 
 Options for {@link CalendarAccess#checkPermission}.
@@ -1305,6 +1319,23 @@ Options for {@link CalendarAccess#checkPermission}.
 | ----------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------ |
 | **`scope`** | <code><a href="#calendarpermissionscope">CalendarPermissionScope</a></code> | The permission scope to check. On Android, `readReminders` and `writeReminders` resolve to `"prompt"` (reminders are not supported on Android). | 8.3.1 | Android, iOS |
 
+#### CheckAllPermissionsResult
+
+The current permission state of each permission scope.
+
+| Prop                 | Type                                                        | Description                                                                         | Since | Platform     |
+| -------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----- | ------------ |
+| **`readCalendar`**   | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of calendar read access.                               | 9.0.0 | Android, iOS |
+| **`writeCalendar`**  | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of calendar write access.                              | 9.0.0 | Android, iOS |
+| **`readReminders`**  | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of reminders read access. Always `prompt` on Android.  | 9.0.0 | Android, iOS |
+| **`writeReminders`** | <code><a href="#permissionstate">PermissionState</a></code> | The current permission state of reminders write access. Always `prompt` on Android. | 9.0.0 | Android, iOS |
+
+#### RequestPermissionResult
+
+| Prop         | Type                                                        | Description                                  | Since | Platform     |
+| ------------ | ----------------------------------------------------------- | -------------------------------------------- | ----- | ------------ |
+| **`result`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state of the requested scope. | 9.0.0 | Android, iOS |
+
 #### RequestPermissionOptions
 
 Options for {@link CalendarAccess#requestPermission}.
@@ -1312,6 +1343,35 @@ Options for {@link CalendarAccess#requestPermission}.
 | Prop        | Type                                                                        | Description                      | Since | Platform     |
 | ----------- | --------------------------------------------------------------------------- | -------------------------------- | ----- | ------------ |
 | **`scope`** | <code><a href="#calendarpermissionscope">CalendarPermissionScope</a></code> | The permission scope to request. | 8.3.1 | Android, iOS |
+
+#### RequestAllPermissionsResult
+
+The permission state after the request of each permission scope.
+
+| Prop                 | Type                                                        | Description                                                                                   | Since | Platform     |
+| -------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----- | ------------ |
+| **`readCalendar`**   | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of calendar read access.                               | 9.0.0 | Android, iOS |
+| **`writeCalendar`**  | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of calendar write access.                              | 9.0.0 | Android, iOS |
+| **`readReminders`**  | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of reminders read access. Always `prompt` on Android.  | 9.0.0 | Android, iOS |
+| **`writeReminders`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state after the request of reminders write access. Always `prompt` on Android. | 9.0.0 | Android, iOS |
+
+#### RequestWriteOnlyCalendarAccessResult
+
+| Prop         | Type                                                        | Description                                    | Since | Platform     |
+| ------------ | ----------------------------------------------------------- | ---------------------------------------------- | ----- | ------------ |
+| **`result`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state of calendar write access. | 9.0.0 | Android, iOS |
+
+#### RequestReadOnlyCalendarAccessResult
+
+| Prop         | Type                                                        | Description                                   | Since | Platform |
+| ------------ | ----------------------------------------------------------- | --------------------------------------------- | ----- | -------- |
+| **`result`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state of calendar read access. | 9.0.0 | Android  |
+
+#### RequestFullCalendarAccessResult
+
+| Prop         | Type                                                        | Description                                             | Since | Platform     |
+| ------------ | ----------------------------------------------------------- | ------------------------------------------------------- | ----- | ------------ |
+| **`result`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state of calendar read and write access. | 9.0.0 | Android, iOS |
 
 #### StartListeningOptions
 
@@ -1372,6 +1432,12 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 | **`title`**                          | <code>string</code>                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 7.1.0 | Android, iOS |
 | **`url`**                            | <code>string \| null</code>                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 7.1.0 | iOS          |
 
+#### RequestFullRemindersAccessResult
+
+| Prop         | Type                                                        | Description                                              | Since | Platform |
+| ------------ | ----------------------------------------------------------- | -------------------------------------------------------- | ----- | -------- |
+| **`result`** | <code><a href="#permissionstate">PermissionState</a></code> | The permission state of reminders read and write access. | 9.0.0 | iOS      |
+
 #### CreateEventWithPromptResult
 
 | Prop      | Type                        | Description                                                                                                                                             | Since | Platform     |
@@ -1413,6 +1479,12 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 | **`frequency`**      | <code><a href="#recurrencefrequency">RecurrenceFrequency</a></code> | How often the event repeats.                                                                                                                                            |                | 7.3.0 | Android, iOS, Web |
 | **`interval`**       | <code>number</code>                                                 | The interval between recurrences. Use in combination with `frequency`. For example, a weekly event with an interval of 2, results in the event occurring every 2 weeks. | <code>1</code> | 7.3.0 | Android, iOS, Web |
 | **`weeksOfTheYear`** | <code>number[]</code>                                               | Limits a yearly recurrence to specific ISO week numbers (1 to 53).                                                                                                      |                | 7.3.0 | iOS, Web          |
+
+#### ModifyEventWithPromptResult
+
+| Prop         | Type                                                                | Description                                                       | Since | Platform     |
+| ------------ | ------------------------------------------------------------------- | ----------------------------------------------------------------- | ----- | ------------ |
+| **`result`** | <code><a href="#eventeditaction">EventEditAction</a> \| null</code> | The action the user took in the editor. Always `null` on Android. | 9.0.0 | Android, iOS |
 
 #### ModifyEventWithPromptOptions
 
@@ -1497,10 +1569,10 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 
 #### DeleteEventsByIdResult
 
-| Prop          | Type                  | Since |
-| ------------- | --------------------- | ----- |
-| **`deleted`** | <code>string[]</code> | 7.1.0 |
-| **`failed`**  | <code>string[]</code> | 7.1.0 |
+| Prop          | Type                  | Description                        | Since | Platform     |
+| ------------- | --------------------- | ---------------------------------- | ----- | ------------ |
+| **`deleted`** | <code>string[]</code> | The ids that were deleted.         | 9.0.0 | Android, iOS |
+| **`failed`**  | <code>string[]</code> | The ids that could not be deleted. | 9.0.0 | Android, iOS |
 
 #### DeleteEventsByIdOptions
 
@@ -1518,6 +1590,12 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 | **`id`**           | <code>string</code>                             | The ID of the event to delete.                                                                                                                                                                                                                                                                                                                        |                                   | 7.1.0 | Android, iOS |
 | **`instanceDate`** | <code>number</code>                             | The start time of the occurrence to delete, in milliseconds since the epoch. Use `startDate` from `listEventsInRange`. On Android, required for `THIS_EVENT` on recurring events. If omitted with `THIS_AND_FUTURE_EVENTS`, the whole series is deleted. On iOS, optional since 8.11.0. If omitted, the first occurrence of the series is the target. |                                   | 8.3.0 | Android, iOS |
 | **`span`**         | <code><a href="#eventspan">EventSpan</a></code> | How much of a recurring series to delete.                                                                                                                                                                                                                                                                                                             | <code>EventSpan.THIS_EVENT</code> | 7.1.0 | Android, iOS |
+
+#### DeleteEventWithPromptResult
+
+| Prop          | Type                 | Description                          | Since | Platform     |
+| ------------- | -------------------- | ------------------------------------ | ----- | ------------ |
+| **`deleted`** | <code>boolean</code> | Whether the user confirmed deletion. | 9.0.0 | Android, iOS |
 
 #### DeleteEventWithPromptOptions
 
@@ -1607,9 +1685,15 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 
 #### ListCalendarsResult
 
-| Prop         | Type                    | Description              | Since | Platform     |
-| ------------ | ----------------------- | ------------------------ | ----- | ------------ |
-| **`result`** | <code>Calendar[]</code> | All available calendars. | 8.4.0 | Android, iOS |
+| Prop            | Type                    | Description              | Since | Platform     |
+| --------------- | ----------------------- | ------------------------ | ----- | ------------ |
+| **`calendars`** | <code>Calendar[]</code> | All available calendars. | 9.0.0 | Android, iOS |
+
+#### GetDefaultCalendarResult
+
+| Prop           | Type                                                  | Description                                               | Since | Platform     |
+| -------------- | ----------------------------------------------------- | --------------------------------------------------------- | ----- | ------------ |
+| **`calendar`** | <code><a href="#calendar">Calendar</a> \| null</code> | The default calendar, or `null` when there is no default. | 9.0.0 | Android, iOS |
 
 #### GetDefaultCalendarOptions
 
@@ -1722,10 +1806,10 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 
 #### DeleteRemindersByIdResult
 
-| Prop          | Type                  | Since |
-| ------------- | --------------------- | ----- |
-| **`deleted`** | <code>string[]</code> | 7.1.0 |
-| **`failed`**  | <code>string[]</code> | 7.1.0 |
+| Prop          | Type                  | Description                        | Since | Platform |
+| ------------- | --------------------- | ---------------------------------- | ----- | -------- |
+| **`deleted`** | <code>string[]</code> | The ids that were deleted.         | 9.0.0 | iOS      |
+| **`failed`**  | <code>string[]</code> | The ids that could not be deleted. | 9.0.0 | iOS      |
 
 #### DeleteRemindersByIdOptions
 
@@ -1837,27 +1921,6 @@ Sent to `calendarChanged` listeners. Only fields that have a change are present.
 #### PermissionState
 
 <code>'prompt' | 'prompt-with-rationale' | 'granted' | 'denied'</code>
-
-#### CheckAllPermissionsResult
-
-<code>
-  <a href="#record">Record</a>&lt;<a href="#calendarpermissionscope">CalendarPermissionScope</a>,{' '}
-  <a href="#permissionstate">PermissionState</a>&gt;
-</code>
-
-#### Record
-
-Construct a type with a set of properties K of type T
-
-<code>{
- [P in K]: T;
- }</code>
-
-#### RequestAllPermissionsResult
-
-<code>
-  <a href="#checkallpermissionsresult">CheckAllPermissionsResult</a>
-</code>
 
 #### RecurrenceFrequency
 

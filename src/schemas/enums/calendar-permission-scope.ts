@@ -11,7 +11,7 @@ export enum CalendarPermissionScope {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSCalendarsFullAccessUsageDescription` |
-   * | iOS 13-16 | `NSCalendarsUsageDescription` |
+   * | iOS 16    | `NSCalendarsUsageDescription` |
    * | Android   | `android.permission.READ_CALENDAR` |
    *
    * @platform Android, iOS
@@ -29,7 +29,7 @@ export enum CalendarPermissionScope {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSRemindersFullAccessUsageDescription` |
-   * | iOS 13-16 | `NSRemindersUsageDescription` |
+   * | iOS 16    | `NSRemindersUsageDescription` |
    * @platform iOS
    * @since 7.1.0
    */
@@ -41,7 +41,7 @@ export enum CalendarPermissionScope {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSCalendarsWriteOnlyAccessUsageDescription` |
-   * | iOS 13-16 | `NSCalendarsUsageDescription` |
+   * | iOS 16    | `NSCalendarsUsageDescription` |
    * | Android   | `android.permission.WRITE_CALENDAR` |
    *
    * @platform Android, iOS
@@ -59,7 +59,7 @@ export enum CalendarPermissionScope {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSRemindersFullAccessUsageDescription` |
-   * | iOS 13-16 | `NSRemindersUsageDescription` |
+   * | iOS 16    | `NSRemindersUsageDescription` |
    *
    * @platform iOS
    * @since 7.1.0

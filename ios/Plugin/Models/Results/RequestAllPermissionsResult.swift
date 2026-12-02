@@ -13,8 +13,6 @@ struct RequestAllPermissionsResult: JSResult {
     }
 
     func toJSON() -> JSObject {
-        var result = JSObject()
-        result["result"] = permissionsState
-        return result
+        return permissionsState
     }
 }

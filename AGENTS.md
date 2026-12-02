@@ -5,7 +5,7 @@ Capacitor plugin: calendars and events on iOS and Android, reminders on iOS, `.i
 ## Gotchas
 
 - No workflow runs on pull requests. Nothing checks a PR for you, so run the checks from `CONTRIBUTING.md` yourself.
-- Do not dispatch workflows or push `v*` tags. A `v8*` tag starts `release.yml` and `deploy-docs.yml`. Actions minutes are scarce.
+- Do not dispatch workflows or push `v*` tags. A `v9*` tag starts `release.yml` and `deploy-docs.yml`. Actions minutes are scarce.
 - `android/src/test`, `android/src/androidTest`, and `ios/Tests` hold only template stubs. Do not add or suggest tests.
 - GitHub: use the MCP server in `.cursor/mcp.json` (needs `GITHUB_MCP_PAT`). Skill scripts that call `gh` need an authenticated `gh`.
 - Breaking releases: document migration in `BREAKING.md` under that version (see `update-changelog`).
@@ -22,7 +22,7 @@ Capacitor plugin: calendars and events on iOS and Android, reminders on iOS, `.i
 
 ## Branches
 
-- `main`: current Capacitor major, npm `latest`. `7.x`: Capacitor 7, npm `latest-7`, published from `main` by `publish-latest-7-to-npm.yml`.
+- `main`: current Capacitor major (9), npm `latest`. `8.x`: Capacitor 8, npm `latest-8`, published from `main` by `publish-latest-8-to-npm.yml`. `7.x`: Capacitor 7, npm `latest-7`, published from `main` by `publish-latest-7-to-npm.yml`. It no longer gets new features.
 - Capacitor major upgrade: `capacitor-major-upgrade` skill.
 
 ## Conventions

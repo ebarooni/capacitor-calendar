@@ -90,7 +90,7 @@ export interface RemindersOperations {
    * @platform iOS
    * @since 5.3.0
    */
-  deleteRemindersById(options: DeleteRemindersByIdOptions): Promise<{ result: DeleteRemindersByIdResult }>;
+  deleteRemindersById(options: DeleteRemindersByIdOptions): Promise<DeleteRemindersByIdResult>;
   /**
    * Deletes a reminder.
    *

@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Contents
 
+- [Version 9.x.x](#version-9xx)
+  - [9.0.0](#900)
 - [Version 8.x.x](#version-8xx)
   - [8.12.1](#8121)
   - [8.12.0](#8120)
@@ -49,6 +51,33 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - [5.2.0](#520)
   - [5.1.0](#510)
   - [5.0.0](#500)
+
+# Version 9.x.x
+
+Changelogs for the versions supporting Capacitor 9.
+
+## 9.0.0
+
+See [BREAKING.md](BREAKING.md#900) for migration steps.
+
+### Added
+
+- Named result interfaces for every method that resolves a value: `CheckPermissionResult`, `RequestPermissionResult`, `RequestWriteOnlyCalendarAccessResult`, `RequestReadOnlyCalendarAccessResult`, `RequestFullCalendarAccessResult`, `RequestFullRemindersAccessResult`, `GetDefaultCalendarResult`, `ModifyEventWithPromptResult` and `DeleteEventWithPromptResult`
+
+### Changed
+
+- **Breaking:** the plugin needs Capacitor 9. The minimum targets are iOS 16 and Android API 26
+- **Breaking:** `listCalendars()` resolves `{ calendars }` instead of `{ result }`
+- **Breaking:** `getDefaultCalendar(...)` resolves `{ calendar }` instead of `{ result }`
+- **Breaking:** `checkAllPermissions()` and `requestAllPermissions()` resolve the permission states at the top level instead of under `result`. `CheckAllPermissionsResult` and `RequestAllPermissionsResult` are interfaces with one property per scope
+- **Breaking:** `deleteEventsById(...)` and `deleteRemindersById(...)` resolve `{ deleted, failed }` instead of `{ result: { deleted, failed } }`
+
+### Fixed
+
+- Android: `getDefaultCalendar(...)` resolves `calendar: null` when there is no default calendar. Before, the key was missing
+- Android: calendars from `listCalendars()` and `getDefaultCalendar(...)` include fields without a value as `null`, like on iOS. Before, those keys were missing
+- Android: `modifyEventWithPrompt(...)` resolves `result: null`, `createEvent(...)` resolves `ics: null`, and `createEventWithPrompt(...)` resolves `ics: null` and `id: null`, as documented. Before, those keys were missing
+- Android: events from `listEventsInRange(...)`, `getEventById(...)` and the `calendarChanged` listener include fields without a value as `null`, like on iOS. This includes attendee fields. Before, those keys were missing
 
 # Version 8.x.x
 

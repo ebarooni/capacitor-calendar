@@ -1,4 +1,4 @@
-import type { PermissionState } from '@capacitor/core';
+import type { RequestFullRemindersAccessResult } from '../schemas/interfaces/request-full-reminders-access-result';
 
 /**
  * @since 7.1.0
@@ -13,7 +13,7 @@ export interface RemindersAccess {
    * | Platform  | Required |
    * |-----------|---------------------|
    * | iOS 17+   | `NSRemindersFullAccessUsageDescription` |
-   * | iOS 13-16 | `NSRemindersUsageDescription` |
+   * | iOS 16    | `NSRemindersUsageDescription` |
    *
    * @throws {Error} when EventKit fails or required Info.plist keys are missing.
    *
@@ -21,5 +21,5 @@ export interface RemindersAccess {
    * @see {@link CalendarPermissionScope}
    * @since 5.4.0
    */
-  requestFullRemindersAccess(): Promise<{ result: PermissionState }>;
+  requestFullRemindersAccess(): Promise<RequestFullRemindersAccessResult>;
 }

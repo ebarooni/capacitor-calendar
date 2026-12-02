@@ -4,7 +4,7 @@ import { calendarToSelectItem, setIdFieldOptions } from '../utils/ids.js';
 export function registerListCalendars() {
   document.querySelector('#list-calendars').addEventListener('click', async () => {
     const result = await CapacitorCalendar.listCalendars();
-    setIdFieldOptions('calendar', result.result.map(calendarToSelectItem));
+    setIdFieldOptions('calendar', result.calendars.map(calendarToSelectItem));
     console.log('#listCalendars', result);
   });
 }

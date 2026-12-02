@@ -22,9 +22,5 @@ data class RequestAllPermissionsResult(
         permissions.put(CalendarPermissionScope.READ_REMINDERS.value, PermissionState.PROMPT.toString())
     }
 
-    override fun toJSON(): JSObject {
-        val result = JSObject()
-        result.put("result", permissions)
-        return result
-    }
+    override fun toJSON(): JSObject = permissions
 }
